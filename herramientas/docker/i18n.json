@@ -1,0 +1,36 @@
+{
+  "es": {
+    "lab_tab_docker": "Docker",
+    "lab_docker_teaser": "Convierte docker run y Docker Compose entre sí en el navegador.",
+    "lab_docker_title": "Conversor docker run ⇄ compose",
+    "lab_docker_desc": "Convierte comandos docker run en compose.yaml o genera docker run por servicio desde un Compose.",
+    "lab_docker_run_mode": "run → compose",
+    "lab_docker_compose_mode": "compose → run",
+    "lab_docker_input_run": "Comandos docker run",
+    "lab_docker_input_compose": "Docker Compose",
+    "lab_docker_result": "Resultado",
+    "lab_docker_convert": "Convertir",
+    "lab_docker_example": "Ejemplo",
+    "lab_docker_copy": "Copiar",
+    "lab_docker_download": "Descargar compose.yaml",
+    "lab_docker_badge": "sin salir del navegador",
+    "lab_docker_warnings": "Avisos"
+  },
+  "en": {
+    "lab_tab_docker": "Docker",
+    "lab_docker_teaser": "Convert docker run and Docker Compose in your browser.",
+    "lab_docker_title": "docker run ⇄ compose converter",
+    "lab_docker_desc": "Convert docker run commands into compose.yaml or generate docker run commands for each Compose service.",
+    "lab_docker_run_mode": "run → compose",
+    "lab_docker_compose_mode": "compose → run",
+    "lab_docker_input_run": "docker run commands",
+    "lab_docker_input_compose": "Docker Compose",
+    "lab_docker_result": "Result",
+    "lab_docker_convert": "Convert",
+    "lab_docker_example": "Example",
+    "lab_docker_copy": "Copy",
+    "lab_docker_download": "Download compose.yaml",
+    "lab_docker_badge": "without leaving the browser",
+    "lab_docker_warnings": "Warnings"
+  }
+}

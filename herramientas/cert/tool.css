@@ -1,0 +1,142 @@
+.crt-input {
+  width: 100%;
+  min-height: 150px;
+  margin-bottom: 0;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.crt-file-input {
+  padding: 9px 10px;
+  min-height: 44px;
+  color: var(--c-dim);
+}
+
+.crt-file-input::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 10px;
+  color: var(--c-text);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line-hi);
+  border-radius: var(--radius-sm);
+  font: 500 12px var(--mono);
+  cursor: pointer;
+}
+
+.crt-actions {
+  align-items: center;
+  margin-top: 16px;
+}
+
+.crt-domain-control {
+  margin-top: 22px;
+}
+
+.crt-domain-control .lab-net-input-wrap {
+  align-items: stretch;
+}
+
+.crt-domain-control .lab-text-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.crt-domain-control .btn-lab-secondary {
+  flex: 0 0 auto;
+}
+
+.crt-host-result {
+  display: none;
+  margin-top: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-line-hi);
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.crt-host-result:not(:empty) { display: block; }
+.crt-host-result[data-state="ok"] { border-left-color: var(--c-emerald-text); }
+.crt-host-result[data-state="bad"] { border-left-color: var(--c-accent); }
+
+.crt-output {
+  margin-top: 18px;
+  min-height: 70px;
+  padding: 14px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.crt-empty {
+  margin: 0;
+  color: var(--c-dim);
+  font-size: 13px;
+}
+
+.crt-message {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.crt-message[data-state="error"] { color: var(--c-accent); }
+
+.crt-card {
+  padding: 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-bg);
+}
+
+.crt-card + .crt-card { margin-top: 12px; }
+.crt-card h3, .crt-card h4 { margin: 0 0 10px; color: var(--c-text); }
+.crt-card h3 { font: 600 13px var(--mono); }
+.crt-card h4 { font: 600 11px var(--mono); letter-spacing: .03em; }
+.crt-subhead { margin: 14px 0 8px; color: var(--c-dim); font: 500 11px var(--mono); }
+
+.crt-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+}
+
+.crt-data-item { min-width: 0; }
+.crt-data-item dt { margin-bottom: 3px; color: var(--c-faint); font: 500 10px var(--mono); text-transform: uppercase; }
+.crt-data-item dd { margin: 0; color: var(--c-text); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.crt-mono { font-family: var(--mono); font-size: 11px !important; }
+.crt-list { margin: 0; padding-left: 18px; color: var(--c-text); font-size: 12px; line-height: 1.55; }
+.crt-list li + li { margin-top: 3px; }
+.crt-state { display: inline-flex; align-items: center; gap: 6px; color: var(--c-emerald-text); font: 500 11px var(--mono); }
+.crt-state[data-state="expiring"], .crt-state[data-state="not-yet-valid"] { color: var(--c-accent); }
+.crt-state[data-state="expired"] { color: var(--c-accent); }
+.crt-chain-row { padding: 8px 0; border-top: 1px solid var(--c-line); font-size: 12px; line-height: 1.5; }
+.crt-chain-row:first-of-type { border-top: 0; }
+.crt-chain-arrow { color: var(--c-accent); font-family: var(--mono); }
+.crt-extension { padding: 10px 0; border-top: 1px solid var(--c-line); }
+.crt-extension:first-of-type { padding-top: 0; border-top: 0; }
+.crt-extension-title { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-bottom: 5px; font-size: 12px; font-weight: 600; }
+.crt-oid { color: var(--c-faint); font: 10px var(--mono); overflow-wrap: anywhere; }
+.crt-critical { color: var(--c-accent); font: 10px var(--mono); }
+.crt-noncritical { color: var(--c-faint); font: 10px var(--mono); }
+.crt-extension-content { color: var(--c-dim); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.crt-copy-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.crt-output .btn-lab-secondary { min-height: 30px; padding: 5px 9px; font-size: 11px; }
+
+@media (max-width: 600px) {
+  .crt-output { padding: 10px; }
+  .crt-card { padding: 11px; }
+  .crt-data-grid { grid-template-columns: minmax(0, 1fr); }
+  .crt-domain-control .lab-net-input-wrap { flex-direction: column; }
+  .crt-domain-control .btn-lab-secondary { width: 100%; }
+  .crt-actions > button { width: 100%; }
+  .crt-actions { align-items: stretch; }
+}
