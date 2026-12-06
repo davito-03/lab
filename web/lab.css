@@ -1,0 +1,895 @@
+/**
+ * davito.dev - Playground & Micro-Utilidades (lab.css)
+ * Estética Cyber-Minimalista pura: monospace, gradientes neón y diseño reactivo
+ */
+
+.lab-section {
+  margin-bottom: 90px;
+}
+
+/* Tabs de navegación del Laboratorio */
+.lab-nav-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  font-family: var(--mono);
+}
+
+.lab-nav-tabs .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.lab-nav-tabs .filter-btn svg {
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.lab-nav-tabs .filter-btn:hover svg {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.lab-nav-tabs .filter-btn.is-active svg {
+  opacity: 1;
+}
+
+/* Caja de Banco de Trabajo (Workbench) */
+.lab-workbench-box {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lab-workbench-box:hover {
+  border-color: rgba(255, 107, 74, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 16px var(--c-accent-glow);
+}
+
+.lab-tool-panel {
+  display: none;
+  animation: labFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lab-tool-panel.is-active {
+  display: block;
+}
+
+@keyframes labFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cabecera de la herramienta */
+.lab-tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--c-line);
+  flex-wrap: wrap;
+}
+
+.lab-tool-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lab-tool-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-text);
+  letter-spacing: 0.5px;
+}
+
+.lab-tool-title svg {
+  color: var(--c-accent);
+}
+
+.lab-tool-desc {
+  font-size: 12.5px;
+  color: var(--c-dim);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.lab-tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(35, 165, 90, 0.12);
+  border: 1px solid rgba(35, 165, 90, 0.3);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c-emerald);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lab-tool-badge .pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-emerald);
+  box-shadow: 0 0 6px var(--c-emerald);
+}
+
+/* ==========================================================================
+   Tool 1: CriptoVault
+   ========================================================================== */
+.lab-mode-selector {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.lab-submode-btn {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--c-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lab-submode-btn:hover {
+  border-color: var(--c-line-hi);
+  color: var(--c-text);
+}
+
+.lab-submode-btn.is-active {
+  background: rgba(255, 107, 74, 0.15);
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+.lab-output-box {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.lab-output-text {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: #fff;
+  letter-spacing: 1px;
+  word-break: break-all;
+  user-select: all;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.lab-entropy-meter {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--c-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-entropy-bar-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.lab-entropy-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--c-emerald);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.lab-entropy-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c-dim);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lab-entropy-score {
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.lab-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.lab-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-control-label {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--c-dim);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lab-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lab-range-input {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--c-line);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.lab-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 8px var(--c-accent);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.lab-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.lab-range-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text);
+  min-width: 24px;
+  text-align: right;
+}
+
+.lab-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--c-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.lab-checkbox-label input[type="checkbox"] {
+  accent-color: var(--c-accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.lab-action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-lab-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--c-accent);
+  border: 1px solid var(--c-accent);
+  border-radius: var(--radius-sm);
+  color: var(--c-accent-ink, #0b0b0e);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-lab-primary:hover {
+  box-shadow: 0 0 12px var(--c-accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-lab-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-lab-secondary:hover {
+  border-color: var(--c-line-hi);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   Tool 2: NetPlanner (Subredes & WireGuard)
+   ========================================================================== */
+.lab-net-input-wrap {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.lab-text-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+  font-family: var(--mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.lab-text-input:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 8px var(--c-accent-glow);
+}
+
+.lab-quick-presets {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.lab-preset-btn {
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lab-preset-btn:hover {
+  border-color: var(--c-line-hi);
+  color: var(--c-text);
+}
+
+.lab-net-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.lab-net-stat-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lab-net-stat-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--c-dim);
+  text-transform: lowercase;
+  letter-spacing: 0.5px;
+}
+
+.lab-net-stat-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text);
+  word-break: break-all;
+}
+
+.lab-net-stat-val.accent {
+  color: var(--c-accent);
+}
+
+.lab-net-stat-val.cyan {
+  color: var(--c-cyan);
+}
+
+.lab-net-stat-val.emerald {
+  color: var(--c-emerald);
+}
+
+.lab-code-block-wrap {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.lab-code-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--c-line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c-dim);
+}
+
+.lab-code-block-pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #d1d5db;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Tool 3: AudioProbe (Web Audio & ID3)
+   ========================================================================== */
+.lab-audio-dropzone {
+  border: 2px dashed var(--c-line);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-bottom: 18px;
+}
+
+.lab-audio-dropzone:hover,
+.lab-audio-dropzone.dragover {
+  border-color: var(--c-accent);
+  background: rgba(255, 107, 74, 0.05);
+}
+
+.lab-dropzone-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: var(--c-accent);
+}
+
+.lab-dropzone-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text);
+  margin-bottom: 4px;
+}
+
+.lab-dropzone-sub {
+  font-size: 12px;
+  color: var(--c-dim);
+}
+
+.lab-waveform-container {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.lab-waveform-canvas {
+  width: 100%;
+  height: 90px;
+  display: block;
+  background: #09090c;
+  border-radius: var(--radius-sm);
+}
+
+.lab-audio-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--c-dim);
+  flex-wrap: wrap;
+}
+
+.btn-audio-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-audio-play:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 10px var(--c-accent-glow);
+}
+
+.lab-audio-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Tool 4: HashMatrix (WebCrypto Digests)
+   ========================================================================== */
+.lab-hash-textarea {
+  width: 100%;
+  min-height: 85px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--c-text);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  outline: none;
+  resize: vertical;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.lab-hash-textarea:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 8px var(--c-accent-glow);
+}
+
+.lab-hash-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-hash-row {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+}
+
+.lab-hash-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c-accent);
+  min-width: 75px;
+}
+
+.lab-hash-val {
+  flex: 1;
+  font-size: 12px;
+  color: var(--c-text);
+  word-break: break-all;
+  user-select: all;
+}
+
+.btn-copy-hash {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  color: var(--c-dim);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-copy-hash:hover {
+  border-color: var(--c-line-hi);
+  color: var(--c-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .lab-workbench-box {
+    padding: 18px 14px;
+  }
+  .lab-output-text {
+    font-size: 13px;
+  }
+  .lab-net-results-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-hash-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-copy-hash {
+    align-self: flex-end;
+  }
+}
+
+/* ---------- Página /lab (nov 2026) ---------- */
+.lab-tool-title {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: -0.005em;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.lab-tool-badge {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.lab-token-controls {
+  margin-top: -8px;
+}
+
+.lab-presets-label {
+  align-self: center;
+  margin-right: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c-dim);
+}
+
+.lab-val-small {
+  font-size: 11px;
+}
+
+.lab-val-dim {
+  color: var(--c-dim);
+}
+
+.lab-span-all {
+  grid-column: 1 / -1;
+}
+
+.lab-audio-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lab-time-sep {
+  opacity: 0.3;
+}
+
+.lab-time-total {
+  color: var(--c-text);
+}
+
+/* ---------- Inspector de JWT (dic 2026) ---------- */
+.lab-jwt-input {
+  min-height: 96px;
+  word-break: break-all;
+  margin-bottom: 10px;
+}
+
+.lab-jwt-hint {
+  margin-left: 4px;
+}
+
+.lab-jwt-token {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.lab-jwt-token:empty {
+  display: none;
+}
+
+.jwt-seg.is-header,
+.lab-jwt-part.is-header {
+  color: var(--c-accent);
+}
+
+.jwt-seg.is-payload,
+.lab-jwt-part.is-payload {
+  color: var(--c-cyan);
+}
+
+.jwt-seg.is-signature {
+  color: var(--c-emerald);
+}
+
+.jwt-dot {
+  color: var(--c-faint);
+}
+
+.lab-jwt-status,
+.lab-jwt-verify {
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-line-hi);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text);
+}
+
+.lab-jwt-verify {
+  margin: 8px 0 0;
+}
+
+.lab-jwt-status:empty,
+.lab-jwt-verify:empty {
+  display: none;
+}
+
+.lab-jwt-status[data-state="ok"],
+.lab-jwt-verify[data-state="ok"] {
+  border-left-color: var(--c-emerald);
+}
+
+.lab-jwt-status[data-state="warn"],
+.lab-jwt-verify[data-state="warn"] {
+  border-left-color: var(--c-amber);
+}
+
+.lab-jwt-status[data-state="bad"],
+.lab-jwt-verify[data-state="bad"] {
+  border-left-color: var(--c-rose);
+}
+
+.lab-jwt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lab-jwt-grid .lab-code-block-pre {
+  max-height: 260px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: auto;
+}
+
+.lab-net-stat-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c-dim);
+}
+
+/* ---------- Explicador de cron (dic 2026) ---------- */
+.lab-cron-human {
+  min-height: 28px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--c-text);
+}
+
+.lab-cron-human[data-state="error"] {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-rose);
+}
+
+.lab-cron-fields .lab-net-stat-val {
+  font-size: 12.5px;
+}
+
+@media (max-width: 800px) {
+  .lab-jwt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Tema claro: los fondos negros translúcidos se convertían en un gris medio
+   sobre el papel y el texto blanco de los resultados apenas se leía.
+   ========================================================================== */
+html[data-theme="light"] .lab-output-box,
+html[data-theme="light"] .lab-code-block-wrap,
+html[data-theme="light"] .lab-waveform-container {
+  background: var(--c-surface-2);
+}
+
+html[data-theme="light"] .lab-text-input,
+html[data-theme="light"] .lab-hash-textarea,
+html[data-theme="light"] .lab-jwt-token {
+  background: var(--c-surface);
+}
+
+html[data-theme="light"] .lab-net-stat-card,
+html[data-theme="light"] .lab-hash-row,
+html[data-theme="light"] .lab-jwt-verify,
+html[data-theme="light"] .lab-audio-dropzone {
+  background: var(--c-bg-alt);
+}
+
+html[data-theme="light"] .lab-output-text {
+  color: var(--c-text);
+}

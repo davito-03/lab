@@ -1,0 +1,57 @@
+<!-- Inserta el botón en .lab-nav-tabs y el panel en .lab-workbench-box. -->
+<button type="button" class="filter-btn" id="tab-cert" data-lab-tab="cert" role="tab" aria-selected="false" aria-controls="lab-panel-cert">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path><path d="m15 17 2 2 4-4"></path></svg>
+  <span data-i18n="lab_tab_cert">Certificados</span>
+</button>
+
+<div class="lab-tool-panel" id="lab-panel-cert" role="tabpanel" aria-labelledby="tab-cert">
+  <div class="lab-tool-header">
+    <div class="lab-tool-title-wrap">
+      <h2 class="lab-tool-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path><path d="m15 17 2 2 4-4"></path></svg>
+        <span data-i18n="lab_cert_title">Lector de certificados TLS</span>
+      </h2>
+      <p class="lab-tool-desc" data-i18n="lab_cert_desc">Lee certificados X.509, sus extensiones y huellas, y comprueba la cadena y el nombre del servidor en tu navegador.</p>
+    </div>
+    <div class="lab-tool-badge"><span class="pulse-dot"></span><span data-i18n="lab_cert_local">Todo se procesa en tu navegador</span></div>
+  </div>
+
+  <div class="lab-mode-selector" role="group" aria-label="Origen del certificado" data-i18n-aria="lab_cert_source_aria">
+    <button type="button" class="lab-submode-btn is-active" id="crt-mode-pem" aria-pressed="true" data-i18n="lab_cert_paste_mode">Pegar PEM</button>
+    <button type="button" class="lab-submode-btn" id="crt-mode-file" aria-pressed="false" data-i18n="lab_cert_file_mode">Subir archivo</button>
+  </div>
+
+  <div id="crt-pem-source">
+    <div class="lab-control-group">
+      <label class="lab-control-label" for="crt-input" data-i18n="lab_cert_pem_label">Certificado o cadena PEM</label>
+      <textarea class="lab-hash-textarea crt-input" id="crt-input" rows="7" placeholder="Pega uno o varios bloques PEM…" data-i18n-placeholder="lab_cert_pem_placeholder" aria-label="Certificado o cadena PEM" data-i18n-aria="lab_cert_pem_aria" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div id="crt-file-source" hidden>
+    <div class="lab-control-group">
+      <label class="lab-control-label" for="crt-file" data-i18n="lab_cert_file_label">Archivo de certificado</label>
+      <input class="lab-text-input crt-file-input" id="crt-file" type="file" accept=".pem,.crt,.cer,.der,application/pkix-cert,application/x-x509-ca-cert">
+      <span class="lab-presets-label" data-i18n="lab_cert_file_hint">Formatos admitidos: PEM y DER (.pem, .crt, .cer o .der).</span>
+    </div>
+  </div>
+
+  <div class="lab-quick-presets crt-actions">
+    <button type="button" class="btn-lab-primary" id="crt-parse" data-i18n="lab_cert_parse">Leer certificado</button>
+    <button type="button" class="btn-lab-secondary" id="crt-example" data-i18n="lab_cert_example">Cargar ejemplo davito.dev</button>
+    <button type="button" class="btn-lab-secondary" id="crt-clear" data-i18n="lab_cert_clear">Limpiar</button>
+  </div>
+
+  <div class="lab-control-group crt-domain-control">
+    <label class="lab-control-label" for="crt-host" data-i18n="lab_cert_host_label">¿Vale para este dominio?</label>
+    <div class="lab-net-input-wrap">
+      <input type="text" class="lab-text-input" id="crt-host" placeholder="ejemplo.com" data-i18n-placeholder="lab_cert_host_placeholder" aria-label="Nombre de dominio que quieres comprobar" data-i18n-aria="lab_cert_host_aria" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn-lab-secondary" id="crt-check-host" data-i18n="lab_cert_check_host">Comprobar nombre</button>
+    </div>
+    <div class="crt-host-result" id="crt-host-result" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="lab-output-box crt-output" id="crt-output" aria-live="polite" aria-atomic="false">
+    <p class="crt-empty" data-i18n="lab_cert_empty">Pega o selecciona un certificado para ver sus datos.</p>
+  </div>
+</div>

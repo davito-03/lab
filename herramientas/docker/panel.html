@@ -1,0 +1,60 @@
+        <button type="button" class="filter-btn" data-lab-tab="docker" role="tab" aria-selected="false" aria-controls="lab-panel-docker">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m6 9 3 3-3 3M11 15h7"></path></svg>
+          <span data-i18n="lab_tab_docker">Docker</span>
+        </button>
+
+        <div class="lab-tool-panel" id="lab-panel-docker" role="tabpanel">
+          <div class="lab-tool-header">
+            <div class="lab-tool-title-wrap">
+              <h2 class="lab-tool-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m6 9 3 3-3 3M11 15h7"></path></svg>
+                <span data-i18n="lab_docker_title">Conversor docker run ⇄ compose</span>
+              </h2>
+              <p class="lab-tool-desc" data-i18n="lab_docker_desc">Convierte comandos docker run en compose.yaml o genera docker run por servicio desde un Compose.</p>
+            </div>
+            <div class="lab-tool-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="lab_docker_badge">sin salir del navegador</span>
+            </div>
+          </div>
+
+          <div class="lab-mode-selector" role="tablist" aria-label="Modo de conversión">
+            <button type="button" class="lab-submode-btn is-active" data-docker-mode="run" role="tab" aria-selected="true" data-i18n="lab_docker_run_mode">run → compose</button>
+            <button type="button" class="lab-submode-btn" data-docker-mode="compose" role="tab" aria-selected="false" data-i18n="lab_docker_compose_mode">compose → run</button>
+          </div>
+
+          <div class="dkc-layout">
+            <div class="dkc-field">
+              <label class="dkc-label" for="dkc-input" data-i18n="lab_docker_input_run">Comandos docker run</label>
+              <textarea class="dkc-textarea" id="dkc-input" rows="9" spellcheck="false" autocomplete="off" aria-label="Comandos docker run" data-i18n-aria="lab_docker_input_run"></textarea>
+            </div>
+
+            <div class="lab-action-buttons">
+              <button type="button" class="btn-lab-primary" id="dkc-convert">
+                <span data-i18n="lab_docker_convert">Convertir</span>
+              </button>
+              <button type="button" class="btn-lab-secondary" id="dkc-example">
+                <span data-i18n="lab_docker_example">Ejemplo</span>
+              </button>
+            </div>
+
+            <div class="lab-output-box">
+              <pre class="dkc-output" id="dkc-output" aria-live="polite"></pre>
+            </div>
+
+            <div class="lab-action-buttons">
+              <button type="button" class="btn-lab-secondary" id="dkc-copy">
+                <span data-i18n="lab_docker_copy">Copiar</span>
+              </button>
+              <button type="button" class="btn-lab-secondary" id="dkc-download">
+                <span data-i18n="lab_docker_download">Descargar compose.yaml</span>
+              </button>
+            </div>
+
+            <div class="dkc-status" id="dkc-status" role="status" aria-live="polite"></div>
+            <div>
+              <span class="dkc-label" data-i18n="lab_docker_warnings">Avisos</span>
+              <ul class="dkc-warnings" id="dkc-warnings" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>

@@ -1,0 +1,15 @@
+{
+  "name": "davito-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Herramientas del laboratorio de davito.dev, enteras en el navegador",
+  "license": "MIT",
+  "homepage": "https://davito.dev/lab",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test herramientas/*/test.cjs",
+    "check": "for f in herramientas/*/*.js web/lab.js; do node --check \"$f\" || exit 1; done"
+  }
+}
