@@ -93,9 +93,8 @@ tema oscuro y claro, móvil e inglés. De esa revisión salieron, entre otras, e
   se recortaban en los placeholders.
 
 Claude también hizo el montaje en la web (`scripts/integrate-lab.py` y `CyberLab.register`) y
-los estilos del tema claro de todo el laboratorio. En diciembre de 2026 rehízo el aspecto y los
-textos de las nueve herramientas para que fueran más sencillas. Yo elegí las herramientas y
-decido qué se publica.
+los estilos del tema claro de todo el laboratorio. Yo elegí las herramientas y decido qué se
+publica.
 
 ## Licencia
 
