@@ -1,26 +1,14 @@
 <!-- Botón de pestaña (para .lab-nav-tabs) -->
-<button type="button" class="filter-btn" data-lab-tab="discord" role="tab" aria-selected="false" aria-controls="lab-panel-discord">
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg>
-  <span data-i18n="lab_tab_discord">Discord</span>
-</button>
+<button type="button" class="lab-tab" id="lab-tab-discord" data-lab-tab="discord" role="tab" aria-selected="false" aria-controls="lab-panel-discord" data-i18n="lab_tab_discord">Discord</button>
 
 <!-- Panel de la herramienta (dentro de .lab-workbench-box) -->
-<div class="lab-tool-panel" id="lab-panel-discord" role="tabpanel">
+<div class="lab-tool-panel" id="lab-panel-discord" role="tabpanel" aria-labelledby="lab-tab-discord">
   <div class="lab-tool-header">
-    <div class="lab-tool-title-wrap">
-      <h2 class="lab-tool-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg>
-        <span data-i18n="lab_discord_title">Embeds y marcas de tiempo de Discord</span>
-      </h2>
-      <p class="lab-tool-desc" data-i18n="lab_discord_desc">Diseña embeds con vista previa en vivo y Markdown seguro, expórtalos a JSON, discord.py o discord.js, o convierte marcas de tiempo dinámicas.</p>
-    </div>
-    <div class="lab-tool-badge">
-      <span class="pulse-dot"></span>
-      <span data-i18n="lab_discord_badge">en tu navegador</span>
-    </div>
+    <h2 class="lab-tool-title" data-i18n="lab_discord_title">Embeds y marcas de tiempo de Discord</h2>
+    <p class="lab-tool-desc" data-i18n="lab_discord_desc">Monta un embed viendo cómo queda y llévatelo en JSON, discord.py o discord.js.</p>
   </div>
 
-  <div class="lab-mode-selector" role="group" aria-label="Submodos de Discord" data-i18n-aria="lab_discord_title">
+  <div class="lab-mode-selector" role="group" aria-label="Embeds y marcas de tiempo de Discord" data-i18n-aria="lab_discord_title">
     <button type="button" class="lab-submode-btn dce-submode-btn is-active" data-dce-mode="embed" aria-pressed="true" data-i18n="lab_discord_mode_embed">Embed</button>
     <button type="button" class="lab-submode-btn dce-submode-btn" data-dce-mode="timestamps" aria-pressed="false" data-i18n="lab_discord_mode_timestamps">Marcas de tiempo</button>
   </div>
@@ -36,24 +24,24 @@
       <!-- Columna izquierda: formulario -->
       <div class="dce-form-col">
         <fieldset class="dce-fieldset">
-          <legend class="dce-legend" data-i18n="lab_discord_sec_message">mensaje</legend>
+          <legend class="dce-legend" data-i18n="lab_discord_sec_message">Mensaje</legend>
           <div class="lab-control-group">
             <label class="lab-control-label" for="dce-content">
-              <span data-i18n="lab_discord_content_label">Texto del mensaje (encima del embed)</span>
+              <span data-i18n="lab_discord_content_label">Texto encima del embed</span>
               <span class="dce-counter" id="dce-count-content">0 / 2000</span>
             </label>
-            <textarea class="lab-hash-textarea dce-textarea" id="dce-content" rows="2" placeholder="Texto opcional que acompaña al embed…" data-i18n-placeholder="lab_discord_content_ph" autocomplete="off" spellcheck="true"></textarea>
+            <textarea class="lab-hash-textarea dce-textarea" id="dce-content" rows="2" placeholder="Opcional" data-i18n-placeholder="lab_discord_content_ph" autocomplete="off" spellcheck="true"></textarea>
           </div>
         </fieldset>
 
         <fieldset class="dce-fieldset">
-          <legend class="dce-legend" data-i18n="lab_discord_sec_author">autor</legend>
+          <legend class="dce-legend" data-i18n="lab_discord_sec_author">Autor</legend>
           <div class="lab-control-group">
             <label class="lab-control-label" for="dce-author-name">
               <span data-i18n="lab_discord_author_name">Nombre del autor</span>
               <span class="dce-counter" id="dce-count-author">0 / 256</span>
             </label>
-            <input type="text" class="lab-text-input dce-input" id="dce-author-name" placeholder="p. ej.: Monitor de despliegues" data-i18n-placeholder="lab_discord_author_name_ph" autocomplete="off">
+            <input type="text" class="lab-text-input dce-input" id="dce-author-name" placeholder="p. ej.: Davusic" data-i18n-placeholder="lab_discord_author_name_ph" autocomplete="off">
           </div>
           <div class="dce-two-cols">
             <div class="lab-control-group">
@@ -70,13 +58,13 @@
         </fieldset>
 
         <fieldset class="dce-fieldset">
-          <legend class="dce-legend" data-i18n="lab_discord_sec_body">cuerpo del embed</legend>
+          <legend class="dce-legend" data-i18n="lab_discord_sec_body">Embed</legend>
           <div class="lab-control-group">
             <label class="lab-control-label" for="dce-title">
               <span data-i18n="lab_discord_title_label">Título</span>
               <span class="dce-counter" id="dce-count-title">0 / 256</span>
             </label>
-            <input type="text" class="lab-text-input dce-input" id="dce-title" placeholder="Título principal del embed" data-i18n-placeholder="lab_discord_title_ph" autocomplete="off">
+            <input type="text" class="lab-text-input dce-input" id="dce-title" autocomplete="off">
           </div>
 
           <div class="dce-two-cols">
@@ -106,17 +94,17 @@
         </fieldset>
 
         <fieldset class="dce-fieldset">
-          <legend class="dce-legend" data-i18n="lab_discord_sec_fields">campos</legend>
+          <legend class="dce-legend" data-i18n="lab_discord_sec_fields">Campos</legend>
           <div class="dce-fields-head">
             <span class="dce-counter" id="dce-count-fields">0 / 25</span>
             <button type="button" class="btn-lab-secondary dce-btn-small" id="dce-btn-add-field" data-i18n="lab_discord_add_field">Añadir campo</button>
           </div>
           <div class="dce-fields-list" id="dce-fields-list"></div>
-          <p class="dce-fields-empty" id="dce-fields-empty" data-i18n="lab_discord_fields_empty">Aún no hay campos. Pulsa «Añadir campo» para crear filas de hasta tres columnas en línea.</p>
+          <p class="dce-fields-empty" id="dce-fields-empty" data-i18n="lab_discord_fields_empty">Todavía no hay campos.</p>
         </fieldset>
 
         <fieldset class="dce-fieldset">
-          <legend class="dce-legend" data-i18n="lab_discord_sec_media">imágenes</legend>
+          <legend class="dce-legend" data-i18n="lab_discord_sec_media">Imágenes</legend>
           <div class="dce-two-cols">
             <div class="lab-control-group">
               <label class="lab-control-label" for="dce-image-url" data-i18n="lab_discord_image_url">URL de imagen grande</label>
@@ -132,7 +120,7 @@
         </fieldset>
 
         <fieldset class="dce-fieldset">
-          <legend class="dce-legend" data-i18n="lab_discord_sec_footer">pie y marca de tiempo</legend>
+          <legend class="dce-legend" data-i18n="lab_discord_sec_footer">Pie y marca de tiempo</legend>
           <div class="dce-two-cols">
             <div class="lab-control-group">
               <label class="lab-control-label" for="dce-footer-text">
@@ -166,7 +154,7 @@
 
         <div class="dce-limits-panel" id="dce-limits-panel" aria-live="polite">
           <div class="dce-limits-row">
-            <span class="dce-limits-label" data-i18n="lab_discord_limits_title">límites del embed</span>
+            <span class="dce-limits-label" data-i18n="lab_discord_limits_title">Caracteres del embed</span>
             <span class="dce-counter" id="dce-count-total">0 / 6000</span>
           </div>
           <div class="dce-limits-issues" id="dce-limits-issues"></div>
@@ -176,7 +164,7 @@
       <!-- Columna derecha: vista previa fija estilo Discord tema oscuro -->
       <div class="dce-preview-col">
         <div class="dce-preview-head">
-          <span class="dce-preview-label" data-i18n="lab_discord_preview_head">vista previa (tema oscuro de Discord)</span>
+          <span class="dce-preview-label" data-i18n="lab_discord_preview_head">Vista previa</span>
         </div>
         <div class="dce-discord-stage" id="dce-preview-stage" aria-live="polite">
           <div class="dce-msg-row">
@@ -212,30 +200,15 @@
 
     <!-- Exportar -->
     <div class="dce-exports">
-      <div class="dce-exports-title" data-i18n="lab_discord_export_title">exportar</div>
-      <div class="dce-exports-grid">
-        <div class="lab-code-block-wrap">
-          <div class="lab-code-block-head">
-            <span data-i18n="lab_discord_exp_json">json de webhook</span>
-            <button type="button" class="btn-copy-hash" data-dce-copy="dce-export-json"><span data-i18n="lab_discord_copy">Copiar</span></button>
-          </div>
-          <pre class="lab-code-block-pre dce-code-pre" id="dce-export-json"></pre>
-        </div>
-        <div class="lab-code-block-wrap">
-          <div class="lab-code-block-head">
-            <span data-i18n="lab_discord_exp_py">discord.py</span>
-            <button type="button" class="btn-copy-hash" data-dce-copy="dce-export-py"><span data-i18n="lab_discord_copy">Copiar</span></button>
-          </div>
-          <pre class="lab-code-block-pre dce-code-pre" id="dce-export-py"></pre>
-        </div>
-        <div class="lab-code-block-wrap">
-          <div class="lab-code-block-head">
-            <span data-i18n="lab_discord_exp_js">discord.js v14</span>
-            <button type="button" class="btn-copy-hash" data-dce-copy="dce-export-js"><span data-i18n="lab_discord_copy">Copiar</span></button>
-          </div>
-          <pre class="lab-code-block-pre dce-code-pre" id="dce-export-js"></pre>
-        </div>
+      <div class="lab-mode-selector" role="group" aria-label="Exportar" data-i18n-aria="lab_discord_export_title">
+        <button type="button" class="lab-submode-btn is-active" data-dce-export="json" aria-pressed="true">JSON</button>
+        <button type="button" class="lab-submode-btn" data-dce-export="py" aria-pressed="false">discord.py</button>
+        <button type="button" class="lab-submode-btn" data-dce-export="js" aria-pressed="false">discord.js v14</button>
+        <button type="button" class="btn-copy-hash" id="dce-export-copy" data-i18n="lab_discord_copy">Copiar</button>
       </div>
+      <pre class="lab-code-block-pre dce-code-pre" id="dce-export-json"></pre>
+      <pre class="lab-code-block-pre dce-code-pre" id="dce-export-py" hidden></pre>
+      <pre class="lab-code-block-pre dce-code-pre" id="dce-export-js" hidden></pre>
     </div>
   </div>
 
@@ -246,33 +219,32 @@
         <label class="lab-control-label" for="dce-ts-datetime" data-i18n="lab_discord_ts_dt_label">Fecha y hora local</label>
         <div class="dce-ts-dt-row">
           <input type="datetime-local" class="lab-text-input dce-input" id="dce-ts-datetime" step="1">
-          <button type="button" class="btn-lab-secondary" id="dce-ts-now" data-i18n="lab_discord_ts_btn_now">Poner ahora</button>
+          <button type="button" class="btn-lab-secondary" id="dce-ts-now" data-i18n="lab_discord_ts_btn_now">Ahora</button>
         </div>
       </div>
 
-      <div class="lab-net-stat-card">
-        <span class="lab-net-stat-label" data-i18n="lab_discord_ts_tz_label">zona horaria del navegador</span>
-        <span class="lab-net-stat-val cyan" id="dce-ts-tz">—</span>
+      <div class="lab-datum">
+        <span class="lab-datum-label" data-i18n="lab_discord_ts_tz_label">Zona horaria del navegador</span>
+        <span class="lab-datum-value" id="dce-ts-tz">—</span>
       </div>
 
-      <div class="lab-net-stat-card">
-        <span class="lab-net-stat-label" data-i18n="lab_discord_ts_unix_label">timestamp unix (segundos)</span>
+      <div class="lab-datum">
+        <span class="lab-datum-label" data-i18n="lab_discord_ts_unix_label">Timestamp Unix</span>
         <div class="dce-ts-unix-row">
-          <span class="lab-net-stat-val accent" id="dce-ts-unix-readout">—</span>
-          <button type="button" class="btn-copy-hash" data-dce-copy="dce-ts-unix-readout"><span data-i18n="lab_discord_copy">Copiar</span></button>
+          <span class="lab-datum-value" id="dce-ts-unix-readout">—</span>
+          <button type="button" class="btn-copy-hash" data-dce-copy="dce-ts-unix-readout" data-i18n="lab_discord_copy">Copiar</button>
         </div>
       </div>
     </div>
 
     <div class="lab-control-group dce-ts-paste-group">
-      <label class="lab-control-label" for="dce-ts-paste" data-i18n="lab_discord_ts_paste_label">Pegar timestamp Unix (segundos o milisegundos) o marca &lt;t:…&gt;</label>
+      <label class="lab-control-label" for="dce-ts-paste" data-i18n="lab_discord_ts_paste_label">O pega un timestamp Unix o una marca &lt;t:…&gt;</label>
       <input type="text" class="lab-text-input dce-input" id="dce-ts-paste" placeholder="p. ej.: 1735689600, 1735689600000 o &lt;t:1735689600:R&gt;" data-i18n-placeholder="lab_discord_ts_paste_ph" autocomplete="off" spellcheck="false">
       <div class="lab-jwt-status dce-ts-paste-status" id="dce-ts-paste-status" role="status" aria-live="polite"></div>
     </div>
 
     <div class="dce-ts-list-head">
-      <span class="dce-preview-label" data-i18n="lab_discord_ts_formats_head">formatos disponibles</span>
-      <span class="dce-ts-live-note" data-i18n="lab_discord_ts_live_note">el formato :R se actualiza cada segundo</span>
+      <span class="dce-preview-label" data-i18n="lab_discord_ts_formats_head">Formatos</span>
     </div>
     <div class="dce-ts-list" id="dce-ts-list" aria-live="polite"></div>
   </div>

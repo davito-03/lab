@@ -1,6 +1,6 @@
 /**
- * Conecta el panel #lab-panel-discord con la lógica pura de core.js.
- * Pensado para pegarse dentro del IIFE de lab.js (usa L, copyTextToClipboard y showToast).
+ * Conecta el panel #lab-panel-discord con la lógica de core.js.
+ * integrate-lab.py lo mete en lab-tools.js, donde ya existen L, showToast y copyTextToClipboard.
  */
 function initDiscordEmbed() {
   const panel = document.getElementById("lab-panel-discord");
@@ -30,7 +30,7 @@ function initDiscordEmbed() {
   });
 
   // ========================================================================
-  // 1. Constructor de Embeds
+  // Constructor de embeds
   // ========================================================================
   const contentInput = document.getElementById("dce-content");
   const authorNameInput = document.getElementById("dce-author-name");
@@ -655,7 +655,6 @@ function initDiscordEmbed() {
     renderExports(nowDate);
   }
 
-  // Listeners del formulario
   contentInput?.addEventListener("input", () => {
     state.content = contentInput.value;
     renderAllOutputs();
@@ -775,14 +774,12 @@ function initDiscordEmbed() {
     state = dceGetSampleEmbed(lang());
     setBannerStatus(importStatusEl, null, "");
     syncFormFromState();
-    showToast(L("Ejemplo cargado", "Example loaded"));
   });
 
   document.getElementById("dce-btn-clear")?.addEventListener("click", () => {
     state = dceNormalizeEmbedState({ colorEnabled: false, timestampMode: "none" });
     setBannerStatus(importStatusEl, null, "");
     syncFormFromState();
-    showToast(L("Formulario vaciado", "Form cleared"));
   });
 
   importBtn?.addEventListener("click", () => {
@@ -802,11 +799,10 @@ function initDiscordEmbed() {
         L("JSON importado en el formulario.", "JSON imported into the form.")
       );
     }
-    showToast(L("Embed importado desde JSON", "Embed imported from JSON"));
   });
 
   // ========================================================================
-  // 2. Marcas de tiempo de Discord
+  // Marcas de tiempo
   // ========================================================================
   const tsDatetimeInput = document.getElementById("dce-ts-datetime");
   const tsNowBtn = document.getElementById("dce-ts-now");
@@ -833,19 +829,19 @@ function initDiscordEmbed() {
   function tsFormatMeta(fmt) {
     switch (fmt) {
       case "t":
-        return L("hora corta", "short time");
+        return L("Hora corta", "Short time");
       case "T":
-        return L("hora larga", "long time");
+        return L("Hora larga", "Long time");
       case "d":
-        return L("fecha corta", "short date");
+        return L("Fecha corta", "Short date");
       case "D":
-        return L("fecha larga", "long date");
+        return L("Fecha larga", "Long date");
       case "f":
-        return L("fecha y hora cortas", "short date/time");
+        return L("Fecha y hora cortas", "Short date and time");
       case "F":
-        return L("fecha y hora largas", "long date/time");
+        return L("Fecha y hora largas", "Long date and time");
       case "R":
-        return L("tiempo relativo", "relative time");
+        return L("Tiempo relativo", "Relative time");
       default:
         return "";
     }
@@ -867,7 +863,7 @@ function initDiscordEmbed() {
       const meta = document.createElement("div");
       meta.className = "dce-ts-meta";
       const badge = document.createElement("span");
-      badge.className = "dce-ts-badge";
+      badge.className = "dce-ts-code";
       badge.textContent = `:${entry.format}`;
       const name = document.createElement("span");
       name.className = "dce-ts-name";
@@ -889,10 +885,10 @@ function initDiscordEmbed() {
       copyBtn.textContent = L("Copiar", "Copy");
       copyBtn.setAttribute("aria-label", L(`Copiar ${entry.tag}`, `Copy ${entry.tag}`));
       copyBtn.addEventListener("click", () => {
-        copyTextToClipboard(entry.tag, L("Marca de tiempo copiada", "Timestamp tag copied"));
+        copyTextToClipboard(entry.tag);
       });
 
-      row.append(meta, tagCode, previewSpan, copyBtn);
+      row.append(previewSpan, meta, tagCode, copyBtn);
       tsListEl.appendChild(row);
     });
   }
@@ -958,17 +954,38 @@ function initDiscordEmbed() {
     }
   });
 
-  // Botones de copiar genéricos del panel (exportaciones y unix readout)
+  // Exportación: un bloque y un botón por lenguaje
+  const exportBtns = panel.querySelectorAll("[data-dce-export]");
+  const exportEls = { json: exportJsonEl, py: exportPyEl, js: exportJsEl };
+  let exportLang = "json";
+  exportBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      exportLang = btn.getAttribute("data-dce-export");
+      exportBtns.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      Object.keys(exportEls).forEach((key) => {
+        if (exportEls[key]) exportEls[key].hidden = key !== exportLang;
+      });
+    });
+  });
+  document.getElementById("dce-export-copy")?.addEventListener("click", () => {
+    const el = exportEls[exportLang];
+    if (el && el.textContent) copyTextToClipboard(el.textContent);
+  });
+
+  // Botón de copiar el timestamp Unix
   panel.querySelectorAll("[data-dce-copy]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("data-dce-copy");
       const el = targetId ? document.getElementById(targetId) : null;
       if (!el || !el.textContent || el.textContent === "—") return;
-      copyTextToClipboard(el.textContent, L("Copiado al portapapeles", "Copied to the clipboard"));
+      copyTextToClipboard(el.textContent);
     });
   });
 
-  // Actualización automática cada segundo solo del formato relativo :R
+  // El formato relativo (:R) se actualiza cada segundo
   const relTimer = setInterval(() => {
     if (!document.contains(panel)) {
       clearInterval(relTimer);
@@ -980,7 +997,7 @@ function initDiscordEmbed() {
     }
   }, 1000);
 
-  // Re-renderizar textos generados por JS cuando cambie el idioma de la web
+  // Al cambiar de idioma se vuelven a escribir los textos generados aquí
   window.addEventListener("davito:langchange", () => {
     renderFieldsForm();
     renderAllOutputs();
@@ -990,7 +1007,6 @@ function initDiscordEmbed() {
     }
   });
 
-  // Inicialización inicial
   syncFormFromState();
   setTimestampDate(new Date(), true);
 }

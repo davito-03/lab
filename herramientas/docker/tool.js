@@ -52,9 +52,6 @@ function initDockerCompose() {
     }
     const text = mode === "run" ? result.yaml : result.text;
     output.textContent = text || (document.documentElement.lang === "en" ? "No result." : "Sin resultado.");
-    status.textContent = mode === "run"
-      ? L("Conversión realizada", "Conversion complete")
-      : L("Comandos generados", "Commands generated");
     if (result.comments) for (const comment of result.comments) appendWarning("# " + comment);
     if (result.warnings) for (const warning of result.warnings) appendWarning(warning);
   }
@@ -73,7 +70,7 @@ function initDockerCompose() {
     convert();
   });
   copyButton.addEventListener("click", () => {
-    copyTextToClipboard(output.textContent, L("Resultado copiado al portapapeles", "Result copied to the clipboard"));
+    copyTextToClipboard(output.textContent);
   });
   downloadButton.addEventListener("click", () => {
     const isCompose = mode === "run";

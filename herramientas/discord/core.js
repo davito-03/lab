@@ -995,88 +995,58 @@ function dceImportEmbedJson(rawText, lang) {
 }
 
 function dceGetSampleEmbed(lang) {
-  if (lang === "en") {
-    return dceNormalizeEmbedState({
-      content: "Scheduled maintenance completed with no service interruptions.",
-      author: {
-        name: "Deploy Monitor · v2.4.0",
-        iconUrl: "",
-        url: "https://davito.dev"
-      },
-      title: "Release notes and cluster status",
-      url: "https://status.davito.dev",
-      description: [
-        "The **queue worker** and the *HTTP gateway* are now running on the new release.",
-        "",
-        "> Remember to update your local `.env` template if you run the staging environment.",
-        "",
-        "### Main changes",
-        "- Reduced SQLite WAL lock contention during peak hours",
-        "- Added automatic health checks before switching traffic",
-        "- Full changelog in [the documentation](https://davito.dev/lab)",
-        "",
-        "-# Automatic notice sent from the release pipeline"
-      ].join("\n"),
-      colorEnabled: true,
-      colorHex: "#ff6b4a",
-      fields: [
-        { name: "Environment", value: "`production`", inline: true },
-        { name: "Version", value: "`v2.4.0`", inline: true },
-        { name: "Latency (p95)", value: "`18 ms`", inline: true },
-        {
-          name: "Rollback plan",
-          value: "Previous container image tagged as `v2.3.9` and ready if health checks fail.",
-          inline: false
-        }
-      ],
-      thumbnailUrl: "",
-      imageUrl: "",
-      footer: {
-        text: "Deployed on Ubuntu 26.04 LTS",
-        iconUrl: ""
-      },
-      timestampMode: "now",
-      timestampCustom: ""
-    });
-  }
-
+  const en = lang === "en";
   return dceNormalizeEmbedState({
-    content: "Mantenimiento programado completado sin cortes de servicio.",
+    content: en ? "Davusic 0.1.7 is out." : "Ya está la 0.1.7 de Davusic.",
     author: {
-      name: "Monitor de despliegues · v2.4.0",
+      name: "Davusic",
       iconUrl: "",
-      url: "https://davito.dev"
+      url: en ? "https://davito.dev/en/proyectos/davusic" : "https://davito.dev/proyectos/davusic"
     },
-    title: "Notas de la versión y estado del clúster",
-    url: "https://status.davito.dev",
-    description: [
-      "El **procesador de colas** y la *pasarela HTTP* ya corren sobre la nueva versión.",
-      "",
-      "> Recuerda actualizar la plantilla `.env` si levantas el entorno de pruebas en local.",
-      "",
-      "### Cambios principales",
-      "- Menos bloqueos en SQLite en modo WAL durante las horas punta",
-      "- Comprobación automática de salud antes de redirigir el tráfico",
-      "- Registro completo en [la documentación](https://davito.dev/lab)",
-      "",
-      "-# Aviso automático enviado desde la tubería de despliegue"
-    ].join("\n"),
+    title: "Davusic 0.1.7",
+    url: "https://github.com/davito-03/davusic/releases/tag/v0.1.7",
+    description: (en
+      ? [
+          "A **free** and *open source* music player, written in Rust.",
+          "",
+          "- Your local music, YouTube and your Spotify playlists in one place",
+          "- Updates are signed",
+          "- How it's built, in [the blog post](https://davito.dev/en/blog/davusic)",
+          "",
+          "> On iOS you have to install it by hand: the `.ipa` isn't signed.",
+          "",
+          "-# This embed is an example: change anything you like."
+        ]
+      : [
+          "Reproductor de música **gratuito** y *de código abierto*, escrito en Rust.",
+          "",
+          "- Tu música local, YouTube y tus playlists de Spotify en un solo sitio",
+          "- Las actualizaciones van firmadas",
+          "- Cómo está hecho, en [el artículo del blog](https://davito.dev/blog/davusic)",
+          "",
+          "> En iOS hay que instalarlo a mano: el `.ipa` no va firmado.",
+          "",
+          "-# Este embed es un ejemplo: cambia lo que quieras."
+        ]
+    ).join("\n"),
     colorEnabled: true,
     colorHex: "#ff6b4a",
     fields: [
-      { name: "Entorno", value: "`producción`", inline: true },
-      { name: "Versión", value: "`v2.4.0`", inline: true },
-      { name: "Latencia (p95)", value: "`18 ms`", inline: true },
+      { name: "Windows", value: en ? "`.exe` and `.msi`" : "`.exe` y `.msi`", inline: true },
+      { name: "Linux", value: en ? "`.AppImage` and `.deb`" : "`.AppImage` y `.deb`", inline: true },
+      { name: en ? "Mobile" : "Móvil", value: en ? "`.apk` and `.ipa`" : "`.apk` e `.ipa`", inline: true },
       {
-        name: "Plan de vuelta atrás",
-        value: "Imagen anterior etiquetada como `v2.3.9` y lista si fallan los health checks.",
+        name: en ? "Source code" : "Código",
+        value: en
+          ? "[davito-03/davusic](https://github.com/davito-03/davusic), MIT licence"
+          : "[davito-03/davusic](https://github.com/davito-03/davusic), con licencia MIT",
         inline: false
       }
     ],
     thumbnailUrl: "",
     imageUrl: "",
     footer: {
-      text: "Desplegado en Ubuntu 26.04 LTS",
+      text: "davito.dev",
       iconUrl: ""
     },
     timestampMode: "now",

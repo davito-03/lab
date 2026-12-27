@@ -11,12 +11,12 @@ red, no cargan nada de terceros y lo que pegas en ellas no sale de tu equipo.
 | --- | --- | --- |
 | [Contraseñas](https://davito.dev/lab#crypto) | Contraseñas, tokens y claves precompartidas de WireGuard con `crypto.getRandomValues`, con su entropía | `web/lab.js` |
 | [Subredes](https://davito.dev/lab#network) | Red, broadcast y rango de hosts de un CIDR, con plantilla de cliente WireGuard | `web/lab.js` |
-| [Audio](https://davito.dev/lab#audio) | Forma de onda y metadatos de un MP3, WAV, OGG o FLAC, decodificado en local con Web Audio | `web/lab.js` |
-| [Hashes](https://davito.dev/lab#hash) | SHA-256, SHA-512, SHA-1 y Base64 de cualquier texto con WebCrypto | `web/lab.js` |
+| [Audio](https://davito.dev/lab#audio) | Forma de onda y datos de un MP3, WAV, OGG, FLAC o M4A, decodificado en local con Web Audio | `web/lab.js` |
+| [Hashes](https://davito.dev/lab#hash) | SHA-256, SHA-512, SHA-1, Base64 y hexadecimal de cualquier texto | `web/lab.js` |
 | [JWT](https://davito.dev/lab#jwt) | Cabecera, claims y caducidad de un token, y comprobación de firmas HMAC | `web/lab.js` |
 | [Cron](https://davito.dev/lab#cron) | Una expresión de cron explicada con palabras y sus próximas ejecuciones en tu zona horaria | `web/lab.js` |
 | [Discord](https://davito.dev/lab#discord) | Constructor de embeds con vista previa y Markdown seguro, exportación a JSON de webhook, discord.py o discord.js, y conversor de marcas de tiempo `<t:…>` | `herramientas/discord` |
-| [Docker](https://davito.dev/lab#docker) | `docker run` ⇄ Docker Compose en los dos sentidos, con avisos: sin política de reinicio, imagen sin etiqueta, puertos abiertos a todas las interfaces, secretos en variables, `docker.sock` montado… | `herramientas/docker` |
+| [Docker](https://davito.dev/lab#docker) | De `docker run` a Docker Compose y al revés. Avisa si falta la política de reinicio, la imagen no lleva etiqueta, un puerto queda abierto a todas las interfaces, hay secretos en variables o se monta `docker.sock` | `herramientas/docker` |
 | [Certificados](https://davito.dev/lab#cert) | Lector de certificados X.509: cadena y firmas (RSA, RSA-PSS y ECDSA con WebCrypto), SAN y comprobación de nombre de host, huellas y extensiones | `herramientas/cert` |
 
 ## Cómo están hechas
@@ -33,11 +33,12 @@ Las tres últimas separan la lógica de la interfaz, para poder probarla sin nav
   enlaces `javascript:` en el Markdown de Discord, YAML mal sangrado o con claves duplicadas,
   PEM truncado, comodines que solo cubren una etiqueta o una clave privada pegada por error.
 
-Las seis primeras están en `web/lab.js`, junto con las pestañas y el registro de herramientas.
+Las seis primeras están en `web/lab.js`, junto con las pestañas y el registro de herramientas. Los
+estilos comunes están en `web/lab.css`.
 
-En la web, `scripts/integrate-lab.py` junta las tres en `lab-tools.js` y `lab-tools.css`.
-También añade sus pestañas, paneles, tarjetas de la portada y textos a `lab.html`, `index.html`
-e `i18n.js`. Todo va entre marcadores, así que se puede repetir tantas veces como haga falta:
+En la web, `scripts/integrate-lab.py` junta las tres en `lab-tools.js` y `lab-tools.css`, y pone
+sus pestañas, paneles y textos en `lab.html` e `i18n.js`. Todo va entre marcadores, así que se
+puede repetir tantas veces como haga falta:
 
 ```bash
 python3 scripts/integrate-lab.py ../davito.dev herramientas discord docker cert
@@ -92,8 +93,9 @@ tema oscuro y claro, móvil e inglés. De esa revisión salieron, entre otras, e
   se recortaban en los placeholders.
 
 Claude también hizo el montaje en la web (`scripts/integrate-lab.py` y `CyberLab.register`) y
-los estilos del tema claro de todo el laboratorio. Yo elegí las herramientas y decido qué se
-publica.
+los estilos del tema claro de todo el laboratorio. En diciembre de 2026 rehízo el aspecto y los
+textos de las nueve herramientas para que fueran más sencillas. Yo elegí las herramientas y
+decido qué se publica.
 
 ## Licencia
 

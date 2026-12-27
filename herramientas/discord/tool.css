@@ -1,34 +1,31 @@
 /**
- * Estilos específicos para el Constructor de embeds y marcas de tiempo de Discord.
- * Usa el prefijo dce- y los tokens de style.css; soporta tema oscuro, claro y móvil (390 px).
+ * Constructor de embeds y marcas de tiempo de Discord (prefijo dce-).
+ * La vista previa copia el aspecto de Discord en oscuro, también con la web en claro.
  */
-
 .dce-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-.dce-subpanel[hidden] {
-  display: none !important;
+.dce-subpanel[hidden],
+.dce-code-pre[hidden] {
+  display: none;
 }
 
 .dce-toolbar {
-  margin-bottom: 18px;
+  margin-bottom: 32px;
 }
 
 .dce-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: start;
-  margin-bottom: 22px;
+  margin-bottom: 56px;
 }
 
 .dce-form-col,
@@ -38,151 +35,125 @@
 
 .dce-preview-col {
   position: sticky;
-  top: 20px;
+  top: 24px;
 }
 
-/* Fieldsets y controles del formulario */
+/* Formulario: grupos separados por una línea, sin cajas */
 .dce-fieldset {
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  margin: 0 0 14px;
-  background: rgba(0, 0, 0, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
   min-width: 0;
+  padding: 0 0 28px;
+  border: 0;
+}
+
+.dce-fieldset + .dce-fieldset {
+  padding-top: 26px;
+  border-top: 1px solid var(--c-line);
 }
 
 .dce-legend {
-  padding: 0 6px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--c-dim);
-  text-transform: lowercase;
-  letter-spacing: 0.04em;
+  float: left;
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dce-legend + * {
+  clear: both;
 }
 
 .dce-two-cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
 }
 
-#lab-panel-discord .dce-input {
-  min-width: 0;
-  width: 100%;
-  box-sizing: border-box;
-  font-size: 12.5px;
-  padding: 8px 11px;
+#lab-panel-discord .dce-input,
+#lab-panel-discord .dce-textarea {
+  font-family: var(--sans);
 }
 
 #lab-panel-discord .dce-textarea {
-  min-height: 62px;
-  margin-bottom: 0;
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 1.45;
+  min-height: 72px;
 }
 
-#lab-panel-discord .dce-import-textarea {
+#lab-panel-discord .dce-import-textarea,
+#lab-panel-discord .dce-color-hex {
   font-family: var(--mono);
-  font-size: 12px;
-  min-height: 78px;
 }
 
 #lab-panel-discord input[type="datetime-local"] {
   color-scheme: dark;
 }
 
+html[data-theme="light"] #lab-panel-discord input[type="datetime-local"] {
+  color-scheme: light;
+}
+
 .dce-select {
   width: auto;
-  min-width: 165px;
-  flex: 0 0 auto;
+  min-width: 170px;
+  font-family: var(--sans);
   cursor: pointer;
 }
 
 .dce-counter {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   color: var(--c-faint);
-  font-weight: 500;
 }
 
-.dce-counter[data-state="warn"] {
-  color: var(--c-amber);
-}
-
-.dce-counter[data-state="bad"] {
-  color: var(--c-rose);
-  font-weight: 700;
-}
+.dce-counter[data-state="warn"] { color: var(--c-amber); }
+.dce-counter[data-state="bad"] { color: var(--c-rose); font-weight: 700; }
 
 .dce-field-warn {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--c-amber);
+  font-size: 14px;
   line-height: 1.4;
+  color: var(--c-amber);
 }
 
 .dce-field-warn:empty {
   display: none;
 }
 
-/* Color picker + hex */
 .dce-color-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
+  gap: 10px;
 }
 
 .dce-color-picker {
-  width: 38px;
-  height: 36px;
-  flex: 0 0 auto;
-  padding: 2px;
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-sm);
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 0;
+  background: none;
+  border: 0;
   cursor: pointer;
 }
 
-.dce-color-picker::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-
-.dce-color-picker::-webkit-color-swatch {
-  border: none;
-  border-radius: 3px;
-}
-
-#lab-panel-discord .dce-color-hex {
-  flex: 1 1 auto;
-  min-width: 84px;
-  font-family: var(--mono);
-}
+.dce-color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+.dce-color-picker::-webkit-color-swatch { border: 0; border-radius: var(--radius-sm); }
 
 .dce-btn-small {
-  padding: 6px 10px;
-  font-size: 11.5px;
   white-space: nowrap;
 }
 
-/* Campos dinámicos */
+/* Campos del embed */
 .dce-fields-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .dce-fields-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  gap: 24px;
 }
 
 .dce-fields-list:empty {
@@ -190,77 +161,56 @@
 }
 
 .dce-fields-empty {
-  margin: 0;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--c-dim);
-  line-height: 1.45;
 }
 
 .dce-field-card {
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.22);
-  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
 }
 
 .dce-field-card-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .dce-field-index {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--c-accent);
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .dce-field-actions {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  gap: 16px;
 }
 
 .dce-icon-btn {
-  padding: 3px 8px;
-  background: transparent;
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-sm);
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: 15px;
   color: var(--c-dim);
-  cursor: pointer;
-  transition: border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-hi);
+  text-underline-offset: 4px;
 }
 
-.dce-icon-btn:hover:not(:disabled) {
-  border-color: var(--c-line-hi);
-  color: var(--c-text);
-}
+.dce-icon-btn:hover:not(:disabled) { color: var(--c-text); }
+.dce-icon-btn.is-danger:hover:not(:disabled) { color: var(--c-rose); }
 
 .dce-icon-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+  opacity: 0.4;
+  text-decoration: none;
+  cursor: default;
 }
 
-.dce-icon-btn.is-danger:hover:not(:disabled) {
-  border-color: var(--c-rose);
-  color: var(--c-rose);
-}
-
-/* Marca de tiempo en formulario */
 .dce-ts-mode-row {
   display: flex;
-  align-items: center;
-  gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .dce-ts-custom-wrap {
@@ -268,94 +218,59 @@
   min-width: 0;
 }
 
-/* Resumen de límites del embed */
 .dce-limits-panel {
-  border: 1px solid var(--c-line);
-  border-left: 3px solid var(--c-emerald);
-  border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.2);
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.dce-limits-panel[data-state="warn"] {
-  border-left-color: var(--c-amber);
-}
-
-.dce-limits-panel[data-state="bad"] {
-  border-left-color: var(--c-rose);
+  padding-top: 18px;
+  border-top: 1px solid var(--c-line);
 }
 
 .dce-limits-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .dce-limits-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--c-dim);
-  text-transform: lowercase;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .dce-limits-issues {
-  font-size: 12px;
-  color: var(--c-text);
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 15px;
   line-height: 1.45;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
 }
 
-.dce-limits-issues:empty {
-  display: none;
+.dce-limits-issues:empty { display: none; }
+.dce-limit-issue.is-bad { color: var(--c-rose); }
+.dce-limit-issue.is-warn { color: var(--c-amber); }
+
+.dce-preview-head,
+.dce-ts-list-head {
+  margin-bottom: 14px;
 }
 
-.dce-limit-issue.is-bad {
-  color: var(--c-rose);
-}
-
-.dce-limit-issue.is-warn {
-  color: var(--c-amber);
+.dce-preview-label {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 /* ==========================================================================
-   Vista previa estilo mensaje de Discord en tema oscuro (fijo aunque la web esté en claro)
+   Vista previa: copia de un mensaje de Discord en su tema oscuro. Aquí el borde
+   izquierdo de color y las citas son suyos, no de la web.
    ========================================================================== */
-.dce-preview-head,
-.dce-ts-list-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-
-.dce-preview-label,
-.dce-exports-title,
-.dce-ts-live-note {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--c-dim);
-  text-transform: lowercase;
-}
-
 .dce-discord-stage {
   background: #313338;
   color: #dbdee1;
-  border: 1px solid #1e1f22;
-  border-radius: var(--radius-sm);
-  padding: 16px;
+  border-radius: var(--radius);
+  padding: 18px;
   font-family: var(--sans);
   font-size: 14px;
   line-height: 1.45;
   overflow-wrap: anywhere;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .dce-msg-row {
@@ -573,10 +488,6 @@
   font-family: var(--mono);
   font-size: 11px;
   color: #f0b232;
-  background: rgba(240, 178, 50, 0.1);
-  border: 1px solid rgba(240, 178, 50, 0.35);
-  border-radius: 4px;
-  padding: 6px 8px;
 }
 
 .dce-embed-footer {
@@ -707,280 +618,149 @@
   font-size: 0.94em;
 }
 
-/* Importar y Exportar */
+/* Importar y exportar */
 .dce-import-box {
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  background: rgba(0, 0, 0, 0.14);
-  margin-bottom: 20px;
+  margin-bottom: 48px;
 }
 
 .dce-import-actions {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 14px;
 }
 
 .dce-import-status {
   margin: 0;
-  flex: 1 1 220px;
 }
 
-.dce-exports-title {
-  margin-bottom: 10px;
-}
-
-.dce-exports-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.dce-exports-grid .lab-code-block-wrap {
-  margin-bottom: 0;
-  display: flex;
-  flex-direction: column;
+.dce-exports .btn-copy-hash {
+  margin-left: auto;
 }
 
 .dce-code-pre {
-  max-height: 290px;
+  max-height: 420px;
   overflow: auto;
-  font-size: 11.5px;
-  line-height: 1.48;
-  flex: 1 1 auto;
+  padding: 20px;
+  background: var(--c-surface);
+  border-radius: var(--radius);
 }
 
 /* ==========================================================================
-   Submodo 2: Marcas de tiempo
+   Marcas de tiempo
    ========================================================================== */
 .dce-ts-top-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
-  align-items: stretch;
+  margin-bottom: 28px;
 }
 
 .dce-ts-dt-row {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .dce-ts-unix-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: baseline;
+  gap: 18px;
 }
 
 .dce-ts-paste-group {
-  margin-bottom: 18px;
+  margin-bottom: 40px;
 }
 
 .dce-ts-paste-status {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
 }
 
-.dce-ts-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
+/* La fila entera copia la marca */
 .dce-ts-row {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(140px, 0.85fr) minmax(170px, 1fr) minmax(0, 1.25fr) auto;
-  align-items: center;
-  gap: 10px 14px;
-  padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-sm);
-  transition: border-color 0.2s var(--ease-out);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) auto auto;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--c-line);
+  transition: color 0.15s ease;
 }
 
-.dce-ts-row.is-highlighted {
-  border-color: var(--c-accent);
-  background: var(--c-accent-soft);
+.dce-ts-row .btn-copy-hash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.dce-ts-row:hover,
+.dce-ts-row:hover :is(.dce-ts-name, .btn-copy-hash),
+.dce-ts-row.is-highlighted .dce-ts-preview {
+  color: var(--c-accent);
+}
+
+.dce-ts-preview {
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .dce-ts-meta {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.dce-ts-badge {
+.dce-ts-code {
+  order: 2;
   font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--c-accent);
-  background: var(--c-accent-soft);
-  border: 1px solid var(--c-accent-line);
-  border-radius: 4px;
-  padding: 1px 6px;
-  flex: 0 0 auto;
+  font-size: 14px;
+  color: var(--c-faint);
 }
 
 .dce-ts-name {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 15px;
   color: var(--c-dim);
-  text-transform: lowercase;
 }
 
 .dce-ts-tag {
   font-family: var(--mono);
-  font-size: 12px;
-  color: var(--c-text);
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid var(--c-line);
-  border-radius: 4px;
-  padding: 4px 8px;
-  user-select: all;
-  overflow-x: auto;
+  font-size: 14px;
   white-space: nowrap;
 }
 
-.dce-ts-preview {
-  font-size: 13px;
-  color: var(--c-text);
-  font-weight: 500;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* ==========================================================================
-   Tema claro (html[data-theme="light"]) dentro de #lab-panel-discord
-   (La vista previa .dce-discord-stage permanece en tema oscuro de Discord)
-   ========================================================================== */
-html[data-theme="light"] #lab-panel-discord .dce-fieldset,
-html[data-theme="light"] #lab-panel-discord .dce-import-box {
-  background: var(--c-surface-2);
-}
-
-html[data-theme="light"] #lab-panel-discord .dce-field-card,
-html[data-theme="light"] #lab-panel-discord .dce-limits-panel,
-html[data-theme="light"] #lab-panel-discord .dce-ts-row,
-html[data-theme="light"] #lab-panel-discord .lab-net-stat-card {
-  background: var(--c-surface);
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-text-input,
-html[data-theme="light"] #lab-panel-discord .lab-hash-textarea {
-  background: var(--c-surface);
-  color: var(--c-text);
-}
-
-html[data-theme="light"] #lab-panel-discord input[type="datetime-local"] {
-  color-scheme: light;
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-submode-btn {
-  background: var(--c-surface-2);
-  color: var(--c-dim);
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-submode-btn.is-active {
-  background: var(--c-accent-soft);
-  border-color: var(--c-accent);
-  color: var(--c-accent);
-}
-
-html[data-theme="light"] #lab-panel-discord .btn-lab-secondary {
-  background: var(--c-surface-2);
-  color: var(--c-text);
-}
-
-html[data-theme="light"] #lab-panel-discord .btn-lab-secondary:hover {
-  background: var(--c-bg-alt);
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-code-block-wrap {
-  background: var(--c-surface-2);
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-code-block-head {
-  background: var(--c-bg-alt);
-  color: var(--c-dim);
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-code-block-pre {
-  color: var(--c-text);
-}
-
-html[data-theme="light"] #lab-panel-discord .lab-jwt-status {
-  background: var(--c-surface);
-  color: var(--c-text);
-}
-
-html[data-theme="light"] #lab-panel-discord .dce-ts-tag {
-  background: var(--c-bg-alt);
-  color: var(--c-text);
-}
-
-html[data-theme="light"] #lab-panel-discord .dce-ts-row.is-highlighted {
-  background: var(--c-accent-soft);
-}
-
-html[data-theme="light"] #lab-panel-discord .dce-field-warn {
-  color: #9a6700;
-}
-
-html[data-theme="light"] #lab-panel-discord .dce-counter[data-state="warn"],
-html[data-theme="light"] #lab-panel-discord .dce-limit-issue.is-warn {
-  color: #9a6700;
-}
-
-/* ==========================================================================
-   Responsive (tablets y móvil 390 px)
-   ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .dce-workspace {
     grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
 
+  /* Al apilarse, primero lo que se ve y luego el formulario */
   .dce-preview-col {
     position: static;
-  }
-
-  .dce-exports-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dce-ts-top-grid {
-    grid-template-columns: minmax(0, 1fr);
+    order: -1;
   }
 }
 
 @media (max-width: 680px) {
-  .dce-two-cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .dce-ts-row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
+  .dce-ts-preview,
   .dce-ts-meta {
     grid-column: 1 / -1;
   }
 
-  .dce-ts-tag {
-    grid-column: 1 / -1;
-  }
-
-  .dce-ts-preview {
-    grid-column: 1 / 2;
+  .dce-ts-dt-row {
+    flex-direction: column;
   }
 }
 
 @media (max-width: 520px) {
+  .dce-discord-stage {
+    padding: 12px;
+  }
+
   .dce-msg-row {
     gap: 10px;
   }
@@ -988,10 +768,6 @@ html[data-theme="light"] #lab-panel-discord .dce-limit-issue.is-warn {
   .dce-msg-avatar {
     width: 32px;
     height: 32px;
-  }
-
-  .dce-discord-stage {
-    padding: 12px;
   }
 
   .dce-embed-grid.has-thumb {
@@ -1007,10 +783,5 @@ html[data-theme="light"] #lab-panel-discord .dce-limit-issue.is-warn {
   .dce-embed-field.span-4,
   .dce-embed-field.span-6 {
     grid-column: span 12;
-  }
-
-  .dce-ts-dt-row {
-    flex-direction: column;
-    align-items: stretch;
   }
 }

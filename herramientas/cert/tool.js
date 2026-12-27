@@ -14,7 +14,6 @@ function initCertReader() {
   const parseButton = panel.querySelector("#crt-parse");
   const sampleButton = panel.querySelector("#crt-example");
   const clearButton = panel.querySelector("#crt-clear");
-  const hostButton = panel.querySelector("#crt-check-host");
   let parsed = null;
   let drawId = 0;
 
@@ -227,7 +226,7 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
         (value.pathLen === null ? "" : "; pathlen: " + value.pathLen)];
     }
     if (extension.oid === "2.5.29.37") return value.map(extendedUsageText);
-    if (extension.oid === "2.5.29.32") return value.map((entry) => (entry.class ? entry.class + " · " : "") + entry.oid);
+    if (extension.oid === "2.5.29.32") return value.map((entry) => (entry.class ? entry.class + " (" + entry.oid + ")" : entry.oid));
     if (extension.oid === "2.5.29.31") return value;
     if (extension.oid === "2.5.29.14") return [text("Identificador de clave: ", "Key identifier: ") + value];
     if (extension.oid === "2.5.29.35") return value ? [text("Identificador de autoridad: ", "Authority key identifier: ") + value] : [];
@@ -247,7 +246,11 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
     if (!hostResult) return;
     hostResult.textContent = "";
     hostResult.removeAttribute("data-state");
-    if (!parsed || !parsed.certs.length || !hostInput.value.trim()) return;
+    if (!hostInput.value.trim()) return;
+    if (!parsed || !parsed.certs.length) {
+      hostResult.textContent = text("Primero carga un certificado.", "Load a certificate first.");
+      return;
+    }
     const result = CertCore.matchHostname(hostInput.value, parsed.certs[0].san);
     if (result.matches) {
       hostResult.dataset.state = "ok";
@@ -270,8 +273,7 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
       const row = node("div", "crt-chain-row");
       const child = certs[link.from], issuer = certs[link.to];
       const label = node("span", "", commonName(child.subject));
-      const arrow = node("span", "crt-chain-arrow", " → ");
-      row.append(label, arrow, node("span", "", commonName(issuer.subject)), document.createTextNode(" · "));
+      row.append(label, link.matched ? text(", emitido por ", ", issued by ") : text(" y ", " and "), node("span", "", commonName(issuer.subject)), ": ");
       const status = link.verification === "verified"
         ? text("firma comprobada", "signature verified")
         : link.verification === "invalid"
@@ -279,7 +281,7 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
           : link.verification === "issuer-mismatch"
             ? text("el emisor no coincide con el sujeto siguiente", "issuer does not match the next subject")
             : text("no se puede comprobar en el navegador", "cannot be verified in this browser");
-      row.append(node("span", "", link.matched ? status : text("enlace emisor → sujeto no válido", "issuer → subject link does not match")));
+      row.append(node("span", "", link.matched ? status : text("el segundo no ha emitido el primero", "the second one did not issue the first")));
       section.append(row);
     });
     const root = certs.findIndex((cert) => cert.selfSigned);
@@ -295,7 +297,7 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
     const copyRow = node("div", "crt-copy-row");
     const copyButton = node("button", "btn-lab-secondary", text("Copiar resultados", "Copy results"));
     copyButton.type = "button";
-    copyButton.addEventListener("click", () => copyTextToClipboard(output.innerText || output.textContent, text("Resultados copiados", "Results copied")));
+    copyButton.addEventListener("click", () => copyTextToClipboard(output.innerText || output.textContent));
     copyRow.append(copyButton);
     output.append(copyRow);
 
@@ -309,18 +311,18 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
       card.append(state);
       const grid = node("dl", "crt-data-grid");
       const daysText = cert.status === "expired"
-        ? text("Caducó hace ", "Expired ") + Math.max(1, Math.ceil((Date.now() - cert.notAfter.getTime()) / 86400000)) + text(" días", " days ago")
+        ? text("caducó hace ", "expired ") + Math.max(1, Math.ceil((Date.now() - cert.notAfter.getTime()) / 86400000)) + text(" días", " days ago")
         : cert.status === "not-yet-valid"
-          ? text("Será válido desde ", "Valid from ") + dateLabel(cert.notBefore)
-          : text("Caduca en ", "Expires in ") + cert.daysUntilExpiry + text(" días", " days");
+          ? text("será válido desde ", "valid from ") + dateLabel(cert.notBefore)
+          : text("caduca en ", "expires in ") + cert.daysUntilExpiry + text(" días", " days");
       addField(grid, text("Validez desde", "Valid from"), dateLabel(cert.notBefore));
-      addField(grid, text("Validez hasta", "Valid until"), dateLabel(cert.notAfter) + " · " + daysText);
+      addField(grid, text("Validez hasta", "Valid until"), dateLabel(cert.notAfter) + " (" + daysText + ")");
       addField(grid, text("Versión", "Version"), "X.509 v" + cert.version);
       addField(grid, text("Número de serie", "Serial number"), cert.serialHex, true);
       addField(grid, text("Algoritmo de firma", "Signature algorithm"), algorithmText(cert.signatureAlgorithm));
       const keyLabel = cert.publicKey.type === "EC"
-        ? "EC · " + cert.publicKey.curve + " · " + cert.publicKey.bits + " bits"
-        : cert.publicKey.type + (cert.publicKey.bits ? " · " + cert.publicKey.bits + " bits" : "");
+        ? "EC " + cert.publicKey.curve + " (" + cert.publicKey.bits + " bits)"
+        : cert.publicKey.type + (cert.publicKey.bits ? " " + cert.publicKey.bits + " bits" : "");
       addField(grid, text("Clave pública", "Public key"), keyLabel);
       addField(grid, text("Emisor", "Issuer"), cert.issuer.display);
       addField(grid, text("Sujeto", "Subject"), cert.subject.display);
@@ -354,8 +356,8 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
         const heading = node("div", "crt-extension-title");
         heading.append(node("span", "", extensionTitle(extension)));
         heading.append(node("span", "crt-oid", extension.oid));
-        heading.append(node("span", extension.critical ? "crt-critical" : "crt-noncritical",
-          extension.critical ? text("crítica", "critical") : text("no crítica", "not critical")));
+        // Lo normal es que no lo sean: solo se avisa de las críticas
+        if (extension.critical) heading.append(node("span", "crt-critical", text("crítica", "critical")));
         block.append(heading);
         const values = extensionValues(extension);
         const body = node("div", "crt-extension-content");
@@ -448,9 +450,8 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
     drawId++;
     hostResult.textContent = "";
     hostResult.removeAttribute("data-state");
-    output.replaceChildren(node("p", "crt-empty", text("Pega o selecciona un certificado para ver sus datos.", "Paste or choose a certificate to see its details.")));
+    output.replaceChildren();
   });
-  hostButton.addEventListener("click", renderHostResult);
   hostInput.addEventListener("input", renderHostResult);
   fileInput.addEventListener("change", () => {
     if (fileInput.files && fileInput.files.length) {
@@ -460,9 +461,6 @@ TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
   });
   window.addEventListener("davito:langchange", () => {
     if (parsed) void renderResults();
-    else if (!input.value.trim() && !(fileInput.files && fileInput.files.length)) {
-      output.replaceChildren(node("p", "crt-empty", text("Pega o selecciona un certificado para ver sus datos.", "Paste or choose a certificate to see its details.")));
-    }
     renderHostResult();
   });
 }

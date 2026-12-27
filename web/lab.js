@@ -1,28 +1,28 @@
 /**
- * davito.dev - Playground & Micro-Utilidades (lab.js)
- * 100% Client-Side Web APIs: WebCrypto, Web Audio API, Canvas 2D & Bitwise Math
- * Cero dependencias externas, cero telemetría y privacidad total.
+ * davito.dev — herramientas de /lab.
+ *
+ * Contraseñas, subredes, audio, hashes, JWT y cron. Las de Discord, Docker y
+ * certificados están en lab-tools.js y se registran con CyberLab.register().
+ * Todo se calcula en el navegador.
  */
 
 (function () {
   // Texto según el idioma de la página (i18n.js cambia <html lang>)
   const L = (es, en) => (document.documentElement.lang === "en" ? en : es);
 
-  // Auxiliar de Toast cyber
   function showToast(message) {
-    let toast = document.getElementById("cyber-toast");
+    let toast = document.getElementById("toast");
     if (!toast) {
       toast = document.createElement("div");
-      toast.id = "cyber-toast";
-      toast.className = "cyber-toast-notification";
+      toast.id = "toast";
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<span class="toast-lobster">⚡</span> <span>${message}</span>`;
+    toast.textContent = message;
     toast.classList.add("is-visible");
     clearTimeout(toast.__timer);
-    toast.__timer = setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 2200);
+    toast.__timer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
 
     if (window.CyberAudio && typeof window.CyberAudio.playSuccess === "function") {
       window.CyberAudio.playSuccess();
@@ -32,21 +32,21 @@
   function copyTextToClipboard(text, successMsg) {
     if (!text) return;
     navigator.clipboard.writeText(text).then(() => {
-      showToast(successMsg || L("Copiado al portapapeles", "Copied to the clipboard"));
+      showToast(successMsg || L("Copiado", "Copied"));
     }).catch(() => {
-      // Fallback
+      // Sin permiso para el portapapeles: se copia desde un campo de texto
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast(successMsg || L("Copiado al portapapeles", "Copied to the clipboard"));
+      showToast(successMsg || L("Copiado", "Copied"));
     });
   }
 
   // ==========================================================================
-  // 1. Navegación de Pestañas (Tabs)
+  // Pestañas
   // ==========================================================================
   function initLabTabs() {
     const tabBtns = document.querySelectorAll("[data-lab-tab]");
@@ -69,12 +69,14 @@
       });
     });
 
-    // Flechas izquierda/derecha entre pestañas (patrón ARIA de tabs)
+    // Flechas entre pestañas (patrón ARIA de tabs)
     tabBtns.forEach((btn, i) => {
       btn.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        // En pantallas anchas la lista va en vertical; en las demás, en horizontal
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!dir) return;
         e.preventDefault();
-        const next = tabBtns[(i + (e.key === "ArrowRight" ? 1 : -1) + tabBtns.length) % tabBtns.length];
+        const next = tabBtns[(i + dir + tabBtns.length) % tabBtns.length];
         next.focus();
         next.click();
       });
@@ -82,14 +84,14 @@
 
     // /lab#network, /lab#audio… abren directamente esa herramienta
     const fromHash = (location.hash || "").slice(1);
-    const initial = fromHash && document.querySelector(`[data-lab-tab="${fromHash}"]`);
+    const initial = fromHash && document.querySelector(`[data-lab-tab="${CSS.escape(fromHash)}"]`);
     if (initial) initial.click();
   }
 
   // ==========================================================================
-  // 2. Micro-Herramienta 1: CriptoVault (WebCrypto RNG & Entropy)
+  // Contraseñas, tokens y claves de WireGuard
   // ==========================================================================
-  function initCryptoVault() {
+  function initPasswords() {
     let currentMode = "password"; // password | token | wireguard
     let tokenFormat = "hex"; // hex | base64 | base64url | uuid
 
@@ -110,7 +112,7 @@
     const passwordControls = document.getElementById("crypto-password-controls");
     const tokenControls = document.getElementById("crypto-token-controls");
 
-    // Submodos: Password vs Token vs WireGuard
+    // Contraseña, token o clave de WireGuard
     document.querySelectorAll(".crypto-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".crypto-mode-btn").forEach((b) => b.classList.remove("is-active"));
@@ -142,7 +144,6 @@
       });
     });
 
-    // Slider de longitud
     if (lengthSlider) {
       lengthSlider.addEventListener("input", () => {
         if (lengthVal) lengthVal.textContent = lengthSlider.value;
@@ -150,15 +151,13 @@
       });
     }
 
-    // Checkboxes
     [chkLower, chkUpper, chkDigits, chkSymbols, chkNoAmbiguous].forEach((chk) => {
       if (chk) chk.addEventListener("change", generateCrypto);
     });
 
-    // Botones de acción
     document.getElementById("btn-crypto-regen")?.addEventListener("click", generateCrypto);
     document.getElementById("btn-crypto-copy")?.addEventListener("click", () => {
-      if (outputEl) copyTextToClipboard(outputEl.textContent.trim(), L("Clave copiada al portapapeles", "Key copied to the clipboard"));
+      if (outputEl) copyTextToClipboard(outputEl.textContent.trim());
     });
 
     function generateCrypto() {
@@ -191,7 +190,7 @@
 
         outputEl.textContent = result;
 
-        // Entropía de Shannon H = L * log2(R)
+        // Entropía en bits: longitud × log2(caracteres posibles)
         const entropy = len * (Math.log(charset.length) / Math.LN2);
         updateEntropyUI(entropy, len);
 
@@ -224,7 +223,7 @@
         updateEntropyUI(tokenFormat === "uuid" ? 122 : 256, result.length);
 
       } else if (currentMode === "wireguard") {
-        // Clave WireGuard estándar (32 bytes base64)
+        // Clave precompartida: 32 bytes al azar en Base64
         const randomBytes = new Uint8Array(32);
         window.crypto.getRandomValues(randomBytes);
         let binary = "";
@@ -238,7 +237,7 @@
     }
 
     function updateEntropyUI(bits, length) {
-      const roundedBits = Math.round(bits * 10) / 10;
+      const roundedBits = Math.round(bits);
       if (entropyScoreEl) entropyScoreEl.textContent = L(`${roundedBits} bits de entropía`, `${roundedBits} bits of entropy`);
 
       let pct = Math.min(100, Math.round((bits / 128) * 100));
@@ -246,7 +245,7 @@
       let verdict = L("Débil", "Weak");
 
       if (bits >= 120) {
-        color = "var(--c-accent)";
+        color = "var(--c-emerald)";
         verdict = L("Muy fuerte", "Very strong");
       } else if (bits >= 80) {
         color = "var(--c-emerald)";
@@ -266,14 +265,13 @@
       }
     }
 
-    // Inicialización al arrancar
     generateCrypto();
   }
 
   // ==========================================================================
-  // 3. Micro-Herramienta 2: NetPlanner (IPv4 CIDR & WireGuard)
+  // Subredes IPv4 y plantilla de cliente de WireGuard
   // ==========================================================================
-  function initNetPlanner() {
+  function initSubnets() {
     const inputEl = document.getElementById("net-cidr-input");
     const netAddrEl = document.getElementById("net-stat-network");
     const bcastAddrEl = document.getElementById("net-stat-bcast");
@@ -347,34 +345,31 @@
       else if (octets[0] === 127) typeStr = "Loopback (localhost)";
       else if (octets[0] === 100 && octets[1] >= 64 && octets[1] <= 127) typeStr = "Carrier-Grade NAT (CGNAT)";
 
-      // Máscara binaria
+      // Máscara en binario
       const binMaskStr = [(maskInt >>> 24) & 255, (maskInt >>> 16) & 255, (maskInt >>> 8) & 255, maskInt & 255]
         .map((o) => o.toString(2).padStart(8, "0"))
         .join(".");
 
-      // Actualizar UI
       if (netAddrEl) netAddrEl.textContent = intToIpv4(networkInt);
       if (bcastAddrEl) bcastAddrEl.textContent = cidr >= 31 ? L("N/A (punto a punto)", "N/A (point-to-point)") : intToIpv4(bcastInt);
-      if (rangeAddrEl) rangeAddrEl.textContent = `${intToIpv4(firstUsable)} — ${intToIpv4(lastUsable)}`;
+      if (rangeAddrEl) rangeAddrEl.textContent = `${intToIpv4(firstUsable)} – ${intToIpv4(lastUsable)}`;
       if (maskAddrEl) maskAddrEl.textContent = `${intToIpv4(maskInt)} (/${cidr})`;
       if (binMaskEl) binMaskEl.textContent = binMaskStr;
       if (wildcardEl) wildcardEl.textContent = intToIpv4(wildcardInt);
       if (totalHostsEl) totalHostsEl.textContent = L(`${usableHosts.toLocaleString("es-ES")} útiles (${totalAddresses.toLocaleString("es-ES")} IPs)`, `${usableHosts.toLocaleString("en-GB")} usable (${totalAddresses.toLocaleString("en-GB")} IPs)`);
       if (ipTypeEl) ipTypeEl.textContent = typeStr;
 
-      // Generar plantilla WireGuard
+      // Plantilla de cliente: la primera IP es el servidor y la segunda, el cliente
       const clientIp = intToIpv4(networkInt + 2);
       const serverIp = intToIpv4(networkInt + 1);
-      const wgConfig = `# Configuración WireGuard generada para /${cidr}
-[Interface]
-# IP interna de este cliente en la malla privada
+      const wgConfig = `[Interface]
+PrivateKey = <${L("tu clave privada", "your private key")}>
 Address = ${clientIp}/32
 DNS = ${serverIp}
 
 [Peer]
-# Clave pública del servidor VPN de Davo
-PublicKey = <SERVER_PUBLIC_KEY>
-Endpoint = vps.davito.dev:51820
+PublicKey = <${L("clave pública del servidor", "server public key")}>
+Endpoint = vpn.example.com:51820
 AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25`;
 
@@ -385,7 +380,7 @@ PersistentKeepalive = 25`;
       inputEl.addEventListener("input", calculateSubnet);
     }
 
-    // Botones de presets rápidos
+    // Ejemplos
     document.querySelectorAll(".lab-net-preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const preset = btn.getAttribute("data-preset");
@@ -396,18 +391,17 @@ PersistentKeepalive = 25`;
       });
     });
 
-    // Copiar plantilla WireGuard
     document.getElementById("btn-copy-wg-config")?.addEventListener("click", () => {
-      if (wgSnippetEl) copyTextToClipboard(wgSnippetEl.textContent, L("Configuración de WireGuard copiada", "WireGuard config copied"));
+      if (wgSnippetEl) copyTextToClipboard(wgSnippetEl.textContent);
     });
 
     calculateSubnet();
   }
 
   // ==========================================================================
-  // 4. Micro-Herramienta 3: AudioProbe (Web Audio & ID3 Inspector)
+  // Audio: forma de onda, reproducción y etiqueta ID3
   // ==========================================================================
-  function initAudioProbe() {
+  function initAudio() {
     const dropzone = document.getElementById("audio-dropzone");
     const fileInput = document.getElementById("audio-file-input");
     const canvas = document.getElementById("audio-waveform-canvas");
@@ -440,7 +434,7 @@ PersistentKeepalive = 25`;
       return audioCtx;
     }
 
-    // Drag & Drop
+    // Arrastrar un archivo o pulsar para elegirlo
     if (dropzone) {
       dropzone.addEventListener("click", () => fileInput?.click());
       dropzone.addEventListener("keydown", (e) => {
@@ -473,7 +467,6 @@ PersistentKeepalive = 25`;
       });
     }
 
-    // Botón para generar demo procedural en memoria
     document.getElementById("btn-audio-demo")?.addEventListener("click", () => {
       generateProceduralDemo();
     });
@@ -485,7 +478,6 @@ PersistentKeepalive = 25`;
       if (metaName) metaName.textContent = file.name;
       if (metaSize) metaSize.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
 
-      // Analizar cabeceras ID3 si es MP3
       parseID3Quick(file);
 
       const reader = new FileReader();
@@ -497,7 +489,6 @@ PersistentKeepalive = 25`;
             currentBuffer = buffer;
             displayAudioMetadata(buffer);
             drawWaveform(buffer);
-            showToast(L("Audio decodificado en local", "Audio decoded locally"));
           },
           (err) => {
             console.error("Error al decodificar audio:", err);
@@ -508,7 +499,7 @@ PersistentKeepalive = 25`;
       reader.readAsArrayBuffer(file);
     }
 
-    // Generador de demo sintético en memoria (C minor 9th synth + vinyl noise)
+    // Sonido de ejemplo: un acorde de Cm9 con algo de ruido
     function generateProceduralDemo() {
       stopPlayback();
       const ctx = getAudioCtx();
@@ -520,24 +511,23 @@ PersistentKeepalive = 25`;
       const left = buffer.getChannelData(0);
       const right = buffer.getChannelData(1);
 
-      // Frecuencias acorde Cm9: C3 (130.81), G3 (196.00), Eb4 (311.13), Bb4 (466.16), D5 (587.33)
+      // C3, G3, Eb4, Bb4 y D5, en hercios
       const freqs = [130.81, 196.0, 311.13, 466.16, 587.33];
 
       for (let i = 0; i < length; i++) {
         const t = i / sampleRate;
-        // Envolvente suave Attack-Decay
+        // Sube en un cuarto de segundo y luego se va apagando
         const env = Math.min(1, t * 4) * Math.exp(-t * 0.45);
         let sampleL = 0;
         let sampleR = 0;
 
         freqs.forEach((f, idx) => {
           const osc = Math.sin(2 * Math.PI * f * t) * (0.15 / (idx + 1));
-          // Stereo panning suave
+          // Unas notas más a la izquierda y otras más a la derecha
           sampleL += osc * (idx % 2 === 0 ? 0.9 : 0.4);
           sampleR += osc * (idx % 2 === 0 ? 0.4 : 0.9);
         });
 
-        // Toque sutil de ruido rosa / vinilo
         const noise = (Math.random() * 2 - 1) * 0.008;
 
         left[i] = (sampleL + noise) * env;
@@ -545,72 +535,59 @@ PersistentKeepalive = 25`;
       }
 
       currentBuffer = buffer;
-      if (metaName) metaName.textContent = "davusic_procedural_chord_cm9.wav";
-      if (metaSize) metaSize.textContent = "616 KB (generado al vuelo)";
-      if (metaTags) metaTags.textContent = L("Acorde de ejemplo generado con Web Audio", "Sample chord generated with Web Audio");
+      if (metaName) metaName.textContent = L("Acorde de ejemplo", "Sample chord");
+      if (metaSize) metaSize.textContent = "617 kB";
+      if (metaTags) metaTags.textContent = L("No tiene", "None");
 
       displayAudioMetadata(buffer);
       drawWaveform(buffer);
-      showToast(L("Sonido de ejemplo generado en memoria", "Sample sound generated in memory"));
     }
 
     function parseID3Quick(file) {
       if (!metaTags) return;
-      metaTags.textContent = L("Analizando ID3…", "Reading ID3…");
+      metaTags.textContent = "—";
 
       const slice = file.slice(0, 1024 * 128); // Primeros 128 KB
       const reader = new FileReader();
       reader.onload = function (e) {
         const bytes = new Uint8Array(e.target.result);
-        // Comprobar "ID3"
+        // Los tres primeros bytes tienen que ser «ID3»
         if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
           const version = `v2.${bytes[3]}`;
-          metaTags.textContent = L(`ID3${version} detectado (metadatos incrustados)`, `ID3${version} found (embedded metadata)`);
+          metaTags.textContent = `ID3${version}`;
         } else {
-          metaTags.textContent = L("Sin ID3v2 (audio en bruto, WAV u OGG)", "No ID3v2 (raw audio, WAV or OGG)");
+          metaTags.textContent = L("No tiene", "None");
         }
       };
       reader.readAsArrayBuffer(slice);
     }
 
     function displayAudioMetadata(buffer) {
+      const results = document.getElementById("audio-results");
+      if (results) results.hidden = false;
       const dur = buffer.duration;
       const mins = Math.floor(dur / 60);
       const secs = (dur % 60).toFixed(2);
       if (metaDuration) metaDuration.textContent = `${mins}:${secs.padStart(5, "0")}`;
-      if (metaSampleRate) metaSampleRate.textContent = `${buffer.sampleRate.toLocaleString()} Hz`;
+      if (metaSampleRate) metaSampleRate.textContent = `${buffer.sampleRate.toLocaleString(L("es-ES", "en-GB"))} Hz`;
       if (metaChannels) metaChannels.textContent = buffer.numberOfChannels === 1 ? L("Mono (1 canal)", "Mono (1 channel)") : L("Estéreo (2 canales)", "Stereo (2 channels)");
     }
 
-    // Renderizado Canvas 2D de forma de onda
+    // Forma de onda
     function drawWaveform(buffer, progress = 0) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const width = canvas.width = canvas.parentElement.clientWidth || 800;
       const height = canvas.height = 90;
 
-      ctx.fillStyle = "#09090c";
-      ctx.fillRect(0, 0, width, height);
+      // Lo que queda, en gris; lo que ya ha sonado, en el color de la página
+      const tone = getComputedStyle(document.documentElement);
+      const pending = tone.getPropertyValue("--c-faint").trim() || "#7f7f90";
+      const played = tone.getPropertyValue("--c-accent").trim() || "#ff6b4a";
 
       const data = buffer.getChannelData(0);
       const step = Math.ceil(data.length / width);
       const amp = height / 2;
-
-      // Línea central tenue
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, amp);
-      ctx.lineTo(width, amp);
-      ctx.stroke();
-
-      // Gradiente ciber
-      const grad = ctx.createLinearGradient(0, 0, width, 0);
-      grad.addColorStop(0, "#ff6b4a");
-      grad.addColorStop(0.5, "#00d2ff");
-      grad.addColorStop(1, "#57f287");
-
-      ctx.fillStyle = grad;
 
       for (let i = 0; i < width; i++) {
         let min = 1.0;
@@ -624,30 +601,12 @@ PersistentKeepalive = 25`;
         const barHeight = Math.max(2, (max - min) * amp * 0.9);
         const y = amp - barHeight / 2;
 
-        if (i / width <= progress) {
-          ctx.fillStyle = "#ffffff";
-        } else {
-          ctx.fillStyle = grad;
-        }
+        ctx.fillStyle = progress > 0 && i / width <= progress ? played : pending;
         ctx.fillRect(i, y, 1.5, barHeight);
       }
 
-      // Cursor de reproducción
-      if (progress > 0) {
-        const cursorX = progress * width;
-        ctx.strokeStyle = "var(--c-accent, #ff6b4a)";
-        ctx.lineWidth = 2;
-        ctx.shadowColor = "#ff6b4a";
-        ctx.shadowBlur = 8;
-        ctx.beginPath();
-        ctx.moveTo(cursorX, 0);
-        ctx.lineTo(cursorX, height);
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-      }
     }
 
-    // Reproducción interactiva
     if (playBtn) {
       playBtn.addEventListener("click", () => {
         if (!currentBuffer) {
@@ -740,9 +699,9 @@ PersistentKeepalive = 25`;
   }
 
   // ==========================================================================
-  // 5. Micro-Herramienta 4: HashMatrix (WebCrypto Digests en Vivo)
+  // Hashes, Base64 y hexadecimal
   // ==========================================================================
-  function initHashMatrix() {
+  function initHashes() {
     const textarea = document.getElementById("hash-input-text");
     const sha256El = document.getElementById("hash-val-sha256");
     const sha512El = document.getElementById("hash-val-sha512");
@@ -765,22 +724,19 @@ PersistentKeepalive = 25`;
       const encoder = new TextEncoder();
       const data = encoder.encode(text);
 
-      // SHA-256
       const buf256 = await crypto.subtle.digest("SHA-256", data);
       const hex256 = Array.from(new Uint8Array(buf256)).map((b) => b.toString(16).padStart(2, "0")).join("");
       if (sha256El) sha256El.textContent = hex256;
 
-      // SHA-512
       const buf512 = await crypto.subtle.digest("SHA-512", data);
       const hex512 = Array.from(new Uint8Array(buf512)).map((b) => b.toString(16).padStart(2, "0")).join("");
       if (sha512El) sha512El.textContent = hex512;
 
-      // SHA-1
       const buf1 = await crypto.subtle.digest("SHA-1", data);
       const hex1 = Array.from(new Uint8Array(buf1)).map((b) => b.toString(16).padStart(2, "0")).join("");
       if (sha1El) sha1El.textContent = hex1;
 
-      // Base64
+      // btoa solo admite bytes sueltos, así que se le pasan de uno en uno
       try {
         let binary = "";
         for (let i = 0; i < data.byteLength; i++) {
@@ -791,7 +747,7 @@ PersistentKeepalive = 25`;
         if (base64El) base64El.textContent = L("Error al codificar en Base64", "Base64 encoding failed");
       }
 
-      // Hex Dump
+      // Hexadecimal, hasta 120 caracteres
       const hexDump = Array.from(data).map((b) => b.toString(16).padStart(2, "0")).join(" ");
       if (hexDumpEl) hexDumpEl.textContent = hexDump.slice(0, 120) + (hexDump.length > 120 ? "..." : "");
     }
@@ -800,14 +756,13 @@ PersistentKeepalive = 25`;
       textarea.addEventListener("input", computeHashes);
     }
 
-    // Botones de copiado de cada hash
+    // Cada fila es un botón que copia su valor
     document.querySelectorAll(".btn-copy-hash").forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetId = btn.getAttribute("data-hash-target");
         const el = document.getElementById(targetId);
         if (el && el.textContent !== "—") {
-          const isHash = targetId.indexOf("hash-") === 0;
-          copyTextToClipboard(el.textContent, isHash ? L("Hash copiado al portapapeles", "Hash copied to the clipboard") : undefined);
+          copyTextToClipboard(el.textContent);
         }
       });
     });
@@ -816,7 +771,7 @@ PersistentKeepalive = 25`;
   }
 
   // ==========================================================================
-  // 5. Inspector de JWT: decodifica en local y comprueba firmas HMAC con WebCrypto
+  // JWT: lo decodifica y comprueba firmas HMAC con WebCrypto
   // ==========================================================================
   function initJwtInspector() {
     const input = document.getElementById("jwt-input");
@@ -881,10 +836,10 @@ PersistentKeepalive = 25`;
       else el.removeAttribute("data-state");
     }
 
-    function card(label, value, sub, tone) {
-      return `<div class="lab-net-stat-card"><span class="lab-net-stat-label">${esc(label)}</span>` +
-        `<span class="lab-net-stat-val${tone ? " " + tone : ""}">${esc(value)}</span>` +
-        (sub ? `<span class="lab-net-stat-sub">${esc(sub)}</span>` : "") + "</div>";
+    function card(label, value, sub) {
+      return `<div class="lab-datum"><span class="lab-datum-label">${esc(label)}</span>` +
+        `<span class="lab-datum-value">${esc(value)}</span>` +
+        (sub ? `<span class="lab-datum-sub">${esc(sub)}</span>` : "") + "</div>";
     }
 
     function clear() {
@@ -931,19 +886,19 @@ PersistentKeepalive = 25`;
       const claims = payload && typeof payload === "object" && !Array.isArray(payload) ? payload : {};
       const now = Date.now() / 1000;
       const isTime = (v) => typeof v === "number" && isFinite(v);
-      let html = card(L("algoritmo", "algorithm"), header.alg || "—", header.typ ? `typ: ${header.typ}` : "", header.alg === "none" ? "" : "accent");
+      let html = card(L("Algoritmo", "Algorithm"), header.alg || "—", header.typ ? `typ: ${header.typ}` : "");
       const text = {
-        iss: L("emisor (iss)", "issuer (iss)"),
-        sub: L("sujeto (sub)", "subject (sub)"),
-        aud: L("audiencia (aud)", "audience (aud)"),
-        jti: L("id del token (jti)", "token id (jti)")
+        iss: L("Emisor (iss)", "Issuer (iss)"),
+        sub: L("Sujeto (sub)", "Subject (sub)"),
+        aud: L("Audiencia (aud)", "Audience (aud)"),
+        jti: L("Id del token (jti)", "Token id (jti)")
       };
       ["iss", "sub", "aud", "jti"].forEach((k) => {
         if (claims[k] !== undefined) html += card(text[k], Array.isArray(claims[k]) ? claims[k].join(", ") : String(claims[k]));
       });
-      if (isTime(claims.iat)) html += card(L("emitido (iat)", "issued (iat)"), fmtDate(claims.iat), fmtRel(claims.iat));
-      if (isTime(claims.nbf)) html += card(L("válido desde (nbf)", "not before (nbf)"), fmtDate(claims.nbf), fmtRel(claims.nbf), claims.nbf > now ? "" : "emerald");
-      if (isTime(claims.exp)) html += card(L("caduca (exp)", "expires (exp)"), fmtDate(claims.exp), fmtRel(claims.exp), claims.exp > now ? "emerald" : "");
+      if (isTime(claims.iat)) html += card(L("Emitido (iat)", "Issued (iat)"), fmtDate(claims.iat), fmtRel(claims.iat));
+      if (isTime(claims.nbf)) html += card(L("Válido desde (nbf)", "Not before (nbf)"), fmtDate(claims.nbf), fmtRel(claims.nbf));
+      if (isTime(claims.exp)) html += card(L("Caduca (exp)", "Expires (exp)"), fmtDate(claims.exp), fmtRel(claims.exp));
       claimsBox.innerHTML = html;
 
       if (String(header.alg).toLowerCase() === "none") {
@@ -1010,8 +965,8 @@ PersistentKeepalive = 25`;
   }
 
   // ==========================================================================
-  // 6. Explicador de cron: cinco campos (o @daily…), en palabras y con las
-  //    próximas ejecuciones calculadas en la zona horaria del navegador
+  // Cron: cinco campos (o @daily…), en palabras y con las próximas ejecuciones
+  // en la zona horaria del navegador
   // ==========================================================================
   function initCronExplainer() {
     const input = document.getElementById("cron-input");
@@ -1249,7 +1204,7 @@ PersistentKeepalive = 25`;
 
     function render() {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (tzEl) tzEl.textContent = tz ? `· ${tz}` : "";
+      if (tzEl) tzEl.textContent = tz ? `(${tz})` : "";
       let parsed;
       try {
         parsed = parse(input.value);
@@ -1300,7 +1255,7 @@ PersistentKeepalive = 25`;
   }
 
   // ==========================================================================
-  // Inicialización General del Laboratorio
+  // Arranque
   // ==========================================================================
   // Herramientas que viven en su propio archivo (lab-tools.js): se registran con
   // CyberLab.register(init, ids) y arrancan con las demás. `ids` son los campos que
@@ -1317,13 +1272,13 @@ PersistentKeepalive = 25`;
 
   let booted = false;
   function bootLab() {
-    if (booted || !document.querySelector(".lab-workbench-box")) return;
+    if (booted || !document.querySelector(".lab-panels")) return;
     booted = true;
     initLabTabs();
-    initCryptoVault();
-    initNetPlanner();
-    initAudioProbe();
-    initHashMatrix();
+    initPasswords();
+    initSubnets();
+    initAudio();
+    initHashes();
     initJwtInspector();
     initCronExplainer();
     extraTools.forEach(startTool);
