@@ -68,9 +68,9 @@ accesibilidad, cero red y cero dependencias, y tests de los casos difíciles.
 | Docker | GitHub Copilot CLI |
 | Certificados | OpenAI Codex |
 
-[Claude Code](https://claude.com/claude-code) revisó cada entrega antes de publicarla. Pasó sus
-tests, añadió pruebas propias con casos rebuscados y probó cada herramienta en Chrome headless:
-tema oscuro y claro, móvil e inglés. De esa revisión salieron, entre otras, estas correcciones:
+Cada entrega se revisó antes de publicarla: con sus tests, con pruebas nuevas de casos rebuscados
+y en Chrome headless, con tema oscuro y claro, en móvil y en inglés. De esa revisión salieron,
+entre otras, estas correcciones:
 
 - **Docker:** nueve fallos en la primera versión:
   - listas anidadas que salían como objetos en el YAML;
@@ -92,9 +92,7 @@ tema oscuro y claro, móvil e inglés. De esa revisión salieron, entre otras, e
 - **Discord:** salió bien a la primera. El único arreglo fue en la web: los textos con `<t:…>`
   se recortaban en los placeholders.
 
-Claude también hizo el montaje en la web (`scripts/integrate-lab.py` y `CyberLab.register`) y
-los estilos del tema claro de todo el laboratorio. Yo elegí las herramientas y decido qué se
-publica.
+Yo elegí las herramientas y decido qué se publica.
 
 ## Licencia
 
